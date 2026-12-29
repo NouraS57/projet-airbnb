@@ -1,7 +1,7 @@
 # Airbnb : quelle ville, quels quartiers offrent le meilleur rapport qualité-prix ?
 
 Projet de fin de module Big Data et Programmation Distribuée
-Bachelor IDBI, S5, EST Tétouan, 2026-2027
+
 Noura Seddouki et Jinane Janus
 
 Dans ce projet, nous avons construit un traitement batch avec PySpark et Spark SQL, puis nous avons affiché les résultats dans un tableau de bord Streamlit.
