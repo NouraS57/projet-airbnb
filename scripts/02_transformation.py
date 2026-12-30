@@ -47,15 +47,27 @@ df.select([F.count(F.when(F.col(c).isNull(), 1)).alias(c)
            for c in df.columns]).show()
 
 # 2) Doublons
-df = df.dropDuplicates(["listing_id"])
+df = df.dropDuplicates(["listing_id"])     # un vrai doublon est supprimé
 n_doublons = df.count()
 
-# 3) Champs indispensables et capacité valide
-#    (les notes manquantes sont gardées : avg() les ignore)
-df = (df.dropna(subset=["listing_id", "city", "neighbourhood",
-                        "room_type", "accommodates", "price"])
-        .filter(F.col("accommodates") > 0))
-n_complets = df.count()
+# 3) Lignes valides et lignes rejetées (comme au TP 5, E6)
+#    Une valeur impossible n'est pas perdue : la ligne part dans une table de
+#    rejets, avec le motif. Les notes manquantes sont gardées : avg() les ignore.
+valide = (F.col("listing_id").isNotNull() & F.col("city").isNotNull()
+          & F.col("neighbourhood").isNotNull() & F.col("room_type").isNotNull()
+          & (F.col("accommodates") > 0) & (F.col("price") > 0))
+motif = (F.when(F.col("listing_id").isNull() | F.col("city").isNull()
+                | F.col("neighbourhood").isNull() | F.col("room_type").isNull(),
+                "champ obligatoire manquant")
+          .when(F.col("accommodates").isNull() | (F.col("accommodates") <= 0), "capacité nulle")
+          .when(F.col("price").isNull() | (F.col("price") <= 0), "prix nul ou négatif"))
+
+# ~valide | valide.isNull() : une ligne avec une valeur vide (condition NULL)
+# va bien dans les rejets au lieu de disparaître
+rejets = df.filter(~valide | valide.isNull()).withColumn("motif", motif)
+df = df.filter(valide)
+n_final = df.count()
+n_rejets = rejets.count()
 
 # 4) Conversion en dollars (jointure avec la table des taux)
 taux = (spark.read.csv(str(ROOT / "taux_change.csv"),
@@ -67,9 +79,7 @@ df = (df.join(F.broadcast(taux), "city", "inner")
 print("Distribution du prix en dollars AVANT filtrage :")
 df.select("prix_usd").summary("min", "1%", "25%", "50%", "75%", "99%", "max").show()
 
-# 5) Impossible = supprimé ; atypique = signalé mais conservé
-df = df.filter(F.col("prix_usd") > 0)
-n_final = df.count()
+# 5) Atypique = signalé mais conservé
 
 seuils = df.groupBy("city", "room_type").agg(
     F.percentile_approx("prix_usd", BAS).alias("seuil_bas"),
@@ -85,25 +95,36 @@ df = (df.join(F.broadcast(seuils), ["city", "room_type"])
 print("===== BILAN LOGEMENTS =====")
 print("Au départ                 :", n_depart)
 print("Doublons supprimés        :", n_depart - n_doublons)
-print("Lignes incomplètes        :", n_doublons - n_complets)
-print("Prix nuls ou négatifs     :", n_complets - n_final)
+print("Lignes rejetées           :", n_rejets)
+rejets.groupBy("motif").count().show(truncate=False)
 print("Logements conservés       :", n_final)
 print("dont prix atypiques       :", df.filter("prix_atypique").count())
 print("dont sans note            :",
       df.filter(F.col("review_scores_rating").isNull()).count())
+print("Contrôle :", n_doublons, "=", n_final, "conservés +", n_rejets, "rejetés")
 
 # ---------- AVIS ----------
 n_avis = reviews.count()
-avis = (reviews.select("listing_id", "review_id", "date")
-        .dropna()
-        .dropDuplicates(["review_id"])
-        .withColumn("annee", F.year("date")))
+avis = reviews.select("listing_id", "review_id", "date")
+valide_avis = (F.col("listing_id").isNotNull() & F.col("review_id").isNotNull()
+               & F.col("date").isNotNull())
+rejets_avis = (avis.filter(~valide_avis | valide_avis.isNull())
+                   .withColumn("motif", F.lit("valeur manquante")))
+avis = avis.filter(valide_avis)
+n_avis_valides = avis.count()
+avis = avis.dropDuplicates(["review_id"]).withColumn("annee", F.year("date"))
+n_avis_final = avis.count()
 print("===== BILAN AVIS =====")
-print("Au départ :", n_avis, "| Conservés :", avis.count())
+print("Au départ :", n_avis, "| Rejetés :", rejets_avis.count(),
+      "| Doublons supprimés :", n_avis_valides - n_avis_final,
+      "| Conservés :", n_avis_final)
 
 # ---------- PARQUET ----------
 df.write.mode("overwrite").partitionBy("city").parquet(str(SORTIE / "listings_clean"))
 avis.write.mode("overwrite").parquet(str(SORTIE / "reviews_clean"))
+# Traçabilité : les lignes écartées sont gardées, avec leur motif
+rejets.write.mode("overwrite").parquet(str(SORTIE / "rejets_logements"))
+rejets_avis.write.mode("overwrite").parquet(str(SORTIE / "rejets_avis"))
 
 # Relecture de contrôle
 controle = spark.read.parquet(str(SORTIE / "listings_clean"))

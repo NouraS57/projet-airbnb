@@ -53,7 +53,7 @@ projet_airbnb/
 ├── scripts/
 │   ├── 00_test_env.py        vérifie Python, Spark et les fichiers
 │   ├── 01_ingestion.py       lecture des CSV et schéma
-│   ├── 02_transformation.py  nettoyage, conversion en dollars, Parquet partitionné par ville
+│   ├── 02_transformation.py  nettoyage, table des rejets, conversion en dollars, Parquet partitionné par ville
 │   ├── 03_analyse.py         indicateurs en Spark SQL et export CSV
 │   ├── 04_explain.py         plan d'exécution et partitionnement
 │   └── 05_verification.py    comparaison avec un calcul fait à la main
@@ -99,7 +99,7 @@ python scripts/02_transformation.py --echantillon
 
 Voici ce que chaque script doit afficher :
 - `00` : trois fichiers `OK`, puis `Lignes relues : 10` ;
-- `02` : 279 599 logements et 5 372 983 avis conservés, et 10 dossiers `city=...` dans `output/listings_clean` ;
+- `02` : 279 599 logements conservés et 113 rejetés (85 capacités nulles, 28 prix nuls), 5 372 983 avis conservés, 10 dossiers `city=...` dans `output/listings_clean`, et les lignes écartées dans `output/rejets_logements` et `output/rejets_avis` ;
 - `03` : `Contrôle logements : 274474 = 274474 = 274474`, `Contrôle avis : 5372983 = 5372983`, puis 4 fichiers CSV dans `output/resultats/` ;
 - `04` : deux `Exchange` dans le premier plan, et `PartitionFilters: [... (city = Paris)]` dans le second ;
 - `05` : pour Port Richmond (New York), un prix moyen de 50,6, un prix médian de 50, un prix médian par personne de 24, une note moyenne de 96,4 et un indice de 4,02.
