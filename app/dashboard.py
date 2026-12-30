@@ -81,6 +81,7 @@ h1, h2, h3, h4, [class*="st-"] {font-family: "Times New Roman", Times, serif !im
 .trait {width: 90px; height: 4px; background: #C9A66B; border-radius: 4px; margin: .5rem auto .6rem auto;}
 .volume {font-size: 1.15rem; color: #666; margin-bottom: 1rem; text-align: center;}
 .question {font-size: 1.6rem; font-weight: 700; color: #1A1A1A; margin: .4rem 0 .2rem 0;}
+.sous {font-size: 1.2rem; font-weight: 700; color: #1A1A1A; margin-bottom: .4rem;}
 .aide {font-size: 1.05rem; color: #666; margin-bottom: .4rem;}
 .kpi {background: linear-gradient(135deg, #F4F6FA, #FBF7EF); border: 1px solid #E3E7ED; padding: 14px 20px !important;
       border-radius: 14px; overflow: hidden;
@@ -162,19 +163,57 @@ def page_villes():
             k = debut + i
             if k < len(table):
                 l = table.iloc[k]
-                carte(col, k + 1, VILLES_FR[l["city"]], PAYS[l["city"]], l["indice_qp"],
+                carte(col, k + 1, VILLES_FR[l["city"]],
+                      f'{PAYS[l["city"]]}<br>{fr(l["nb_logements"])} logements', l["indice_qp"],
                       l["prix_median_personne"], l["note_moyenne"], l["city"])
 
     st.write("")
-    carte_df = table[["city", "indice_qp"]].copy()
-    carte_df["lat"] = carte_df["city"].map(lambda c: COORD[c][0])
-    carte_df["lon"] = carte_df["city"].map(lambda c: COORD[c][1])
-    carte_df["taille"] = carte_df["indice_qp"] * 90000
-    carte_df["couleur"] = degrade(len(carte_df))   # du meilleur (foncé) au moins bon (clair)
-    st.map(carte_df, latitude="lat", longitude="lon", size="taille",
-           color="couleur", zoom=0.8, height=380)
-    st.markdown('<div class="aide">Plus la bulle est grande, meilleur est le rapport qualité-prix.</div>',
-                unsafe_allow_html=True)
+    gauche, droite = st.columns(2)
+
+    # Carte du monde
+    with gauche:
+        st.markdown('<div class="sous">Carte du rapport qualité-prix</div>', unsafe_allow_html=True)
+        carte_df = table[["city", "indice_qp"]].copy()
+        carte_df["lat"] = carte_df["city"].map(lambda c: COORD[c][0])
+        carte_df["lon"] = carte_df["city"].map(lambda c: COORD[c][1])
+        carte_df["taille"] = carte_df["indice_qp"] * 90000
+        carte_df["couleur"] = degrade(len(carte_df))   # du meilleur (foncé) au moins bon (clair)
+        st.map(carte_df, latitude="lat", longitude="lon", size="taille",
+               color="couleur", zoom=0.3, height=420)
+        st.markdown('<div class="aide">Plus la bulle est grande, meilleur est le rapport qualité-prix.</div>',
+                    unsafe_allow_html=True)
+
+    # Prix moyen et prix médian par nuit (recommandation de la prof)
+    with droite:
+        if devise == "Locale":          # monnaies différentes : on compare en dollars
+            facteur, symb = 1.0, "$"
+        else:
+            facteur = devises.loc[devise, "taux_depuis_usd"]
+            symb = devises.loc[devise, "symbole"]
+        st.markdown(f'<div class="sous">Prix moyen et prix médian par nuit ({symb})</div>',
+                    unsafe_allow_html=True)
+        prix_df = par_ville.melt(id_vars="city", value_vars=["prix_moyen", "prix_median"],
+                                 var_name="mesure", value_name="prix")
+        prix_df["prix"] = (prix_df["prix"] * facteur).round(2)
+        prix_df["mesure"] = prix_df["mesure"].map({"prix_moyen": "Prix moyen",
+                                                   "prix_median": "Prix médian"})
+        prix_df["ville"] = prix_df["city"].map(VILLES_FR)
+        ordre = (par_ville.sort_values("prix_moyen", ascending=False)["city"]
+                 .map(VILLES_FR).tolist())
+        graphe = (alt.Chart(prix_df)
+                  .mark_bar(cornerRadiusEnd=5, height=13)
+                  .encode(x=alt.X("prix:Q", title=f"Prix par nuit ({symb})"),
+                          y=alt.Y("ville:N", sort=ordre, title=None),
+                          yOffset=alt.YOffset("mesure:N", sort=["Prix moyen", "Prix médian"]),
+                          color=alt.Color("mesure:N", title=None,
+                                          scale=alt.Scale(domain=["Prix moyen", "Prix médian"],
+                                                          range=["#C9A66B", BLEU]),
+                                          legend=alt.Legend(orient="top")),
+                          tooltip=[alt.Tooltip("ville:N", title="Ville"),
+                                   alt.Tooltip("mesure:N", title="Mesure"),
+                                   alt.Tooltip("prix:Q", title=f"Prix ({symb})")])
+                  .properties(height=420))
+        st.altair_chart(grand(graphe), width="stretch")
 
 # ======================= PAGE QUARTIERS =======================
 def page_quartiers():
