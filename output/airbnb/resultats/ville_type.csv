@@ -1,0 +1,41 @@
+city,room_type,nb_logements,prix_median,prix_median_personne,note_moyenne,indice_qp
+Bangkok,Entire place,10421,39.69,14.01,93.7,6.69
+Bangkok,Hotel room,1004,41.93,16.51,91.4,5.54
+Bangkok,Private room,6855,33.36,15.01,91.9,6.12
+Bangkok,Shared room,717,15.01,10.67,93.1,8.72
+Cape Town,Entire place,13872,85.58,24.96,94.8,3.8
+Cape Town,Hotel room,300,89.84,38.27,91.4,2.39
+Cape Town,Private room,4413,41.39,20.96,92.7,4.43
+Cape Town,Shared room,125,18.77,13.31,86.7,6.51
+Hong Kong,Entire place,2541,89.0,28.4,91.4,3.22
+Hong Kong,Hotel room,180,58.04,25.8,88.1,3.41
+Hong Kong,Private room,3818,38.69,22.06,88.2,4.0
+Hong Kong,Shared room,424,23.35,18.06,92.7,5.13
+Istanbul,Entire place,12196,48.67,13.7,91.5,6.68
+Istanbul,Hotel room,792,44.91,17.15,87.4,5.09
+Istanbul,Private room,10395,22.53,12.47,91.0,7.3
+Istanbul,Shared room,671,13.91,10.29,88.7,8.62
+Mexico City,Entire place,10339,46.83,13.8,95.3,6.9
+Mexico City,Hotel room,236,64.13,24.94,93.2,3.74
+Mexico City,Private room,8730,19.72,12.32,94.4,7.66
+Mexico City,Shared room,375,14.79,10.35,92.6,8.95
+New York,Entire place,19080,140.0,45.0,94.5,2.1
+New York,Hotel room,267,163.0,66.5,88.4,1.33
+New York,Private room,16345,60.0,37.5,93.0,2.48
+New York,Shared room,676,45.0,35.0,91.9,2.63
+Paris,Entire place,54303,99.09,36.25,93.1,2.57
+Paris,Hotel room,1311,195.76,86.1,91.8,1.07
+Paris,Private room,7360,64.05,36.25,93.6,2.58
+Paris,Shared room,416,41.09,30.21,90.5,3.0
+Rio de Janeiro,Entire place,18902,64.31,15.31,94.5,6.17
+Rio de Janeiro,Hotel room,92,34.54,14.21,94.2,6.63
+Rio de Janeiro,Private room,6512,29.4,14.7,95.1,6.47
+Rio de Janeiro,Shared room,602,18.37,9.92,93.1,9.38
+Rome,Entire place,16955,91.84,23.57,94.1,3.99
+Rome,Hotel room,1248,72.5,30.21,90.8,3.01
+Rome,Private room,8768,59.21,27.19,92.7,3.41
+Rome,Shared room,198,24.17,18.13,89.1,4.92
+Sydney,Entire place,19986,135.11,40.46,93.8,2.32
+Sydney,Hotel room,229,113.73,48.85,90.6,1.86
+Sydney,Private room,12229,51.91,30.53,92.5,3.03
+Sydney,Shared room,585,29.77,26.72,87.3,3.27

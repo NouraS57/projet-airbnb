@@ -1,10 +1,11 @@
+
 # Airbnb : quelle ville, quels quartiers offrent le meilleur rapport qualité-prix ?
 
 Projet de fin de module Big Data et Programmation Distribuée
 
 Noura Seddouki et Jinane Janus
 
-Dans ce projet, nous avons construit un traitement batch avec PySpark et Spark SQL, puis nous avons affiché les résultats dans un tableau de bord Streamlit.
+Dans ce projet, nous avons construit un traitement batch distribué avec PySpark et Spark SQL, en utilisant un cluster Docker composé d'un master Spark, de deux workers et d'un système de stockage HDFS. Les résultats sont ensuite affichés dans un tableau de bord Streamlit.
 
 ---
 
@@ -17,6 +18,7 @@ Nous comparons d'abord les 10 villes entre elles. Ensuite, nous regardons les qu
 ## 2. Les données
 
 Nous avons utilisé le jeu de données public « Airbnb Listings & Reviews ». Il vient d'Inside Airbnb et il est diffusé par Maven Analytics :
+
 https://mavenanalytics.io/data-playground/airbnb-listings-reviews
 
 Il contient deux fichiers :
@@ -25,11 +27,15 @@ Il contient deux fichiers :
 
 Les logements se trouvent dans 10 villes : Paris, New York, Sydney, Rome, Rio de Janeiro, Istanbul, Mexico, Bangkok, Le Cap et Hong Kong.
 
-Ces fichiers sont trop lourds pour être envoyés avec le projet. Il faut télécharger le zip sur Maven Analytics, puis placer `Listings.csv` et `Reviews.csv` dans le dossier `data/`.
+Ces fichiers sont trop lourds pour être envoyés avec le projet sur GitHub. Il faut télécharger le ZIP depuis Maven Analytics, extraire les deux fichiers et les placer dans :
+
+`cluster-airbnb/data/airbnb/`
 
 Nous avons aussi ajouté deux petits fichiers :
 - `taux_change.csv` : le taux de chaque monnaie locale vers le dollar, au 1er février 2021. Spark s'en sert pour convertir les prix.
 - `devises.csv` : le taux du dollar vers l'euro et le dirham, à la même date. Il sert seulement à l'affichage dans Streamlit.
+
+Le fichier `taux_change.csv` doit également être présent dans `cluster-airbnb/data/airbnb/` pour son chargement dans HDFS.
 
 Ces données ont des limites. Les prix sont convertis avec un taux fixe, les données datent de la période Covid, un tiers des logements n'a pas de note, et la médiane calculée par Spark est approchée.
 
@@ -47,74 +53,347 @@ Les prix atypiques, en dehors des 1 % les plus bas et des 1 % les plus hauts de 
 
 ## 4. Organisation du projet
 
-```
-projet_airbnb/
-├── data/                     Listings.csv, Reviews.csv (à télécharger)
-├── scripts/
-│   ├── 00_test_env.py        vérifie Python, Spark et les fichiers
-│   ├── 01_ingestion.py       lecture des CSV et schéma
-│   ├── 02_transformation.py  nettoyage, table des rejets, conversion en dollars, Parquet partitionné par ville
-│   ├── 03_analyse.py         indicateurs en Spark SQL et export CSV
-│   ├── 04_explain.py         plan d'exécution et partitionnement
-│   └── 05_verification.py    comparaison avec un calcul fait à la main
+```text
+projet-airbnb/
+│
 ├── app/
-│   └── dashboard.py          tableau de bord Streamlit
-├── .streamlit/config.toml    thème du tableau de bord
-├── output/                   créé par les scripts (Parquet et résultats en CSV)
-├── captures_rapport/         captures d'écran du rapport
+│   └── dashboard.py
+│
+├── cluster-airbnb/
+│   ├── compose.yaml
+│   ├── Dockerfile
+│   ├── hadoop.env
+│   ├── requirements-jupyter.txt
+│   │
+│   ├── data/
+│   │   └── airbnb/
+│   │       ├── Listings.csv
+│   │       ├── Reviews.csv
+│   │       └── taux_change.csv
+│   │
+│   ├── notebooks/
+│   │   └── airbnb/
+│   │       ├── scripts/
+│   │       │   ├── config.py
+│   │       │   ├── 00_test_env.py
+│   │       │   ├── 01_ingestion.py
+│   │       │   ├── 02_transformation.py
+│   │       │   ├── 03_analyse.py
+│   │       │   ├── 04_explain.py
+│   │       │   └── 05_verification.py
+│   │       └── taux_change.csv
+│   │
+│   └── output/
+│       └── airbnb/
+│           └── resultats/
+│
+├── scripts/
+│   ├── config.py
+│   ├── 00_test_env.py
+│   ├── 01_ingestion.py
+│   ├── 02_transformation.py
+│   ├── 03_analyse.py
+│   ├── 04_explain.py
+│   └── 05_verification.py
+│
+├── output/
+│   └── airbnb/
+│       └── resultats/
+│           ├── avis_annee.csv
+│           ├── par_ville.csv
+│           ├── quartiers.csv
+│           └── ville_type.csv
+│
+├── .streamlit/
+│   └── config.toml
+│
 ├── taux_change.csv
 ├── devises.csv
-└── requirements.txt
+├── requirements.txt
+├── .gitignore
+└── readme.md
 ```
+
+Remarque : les fichiers volumineux des datasets et les fichiers temporaires générés par le cluster ne sont pas envoyés sur GitHub. Ils doivent être présents localement pour exécuter le projet.
 
 ## 5. Installation
 
-Il faut d'abord installer :
-- Python 3.10 ou 3.11 ;
-- Java 17 (Eclipse Temurin, https://adoptium.net) et la variable `JAVA_HOME`. PySpark 3.5 ne marche pas avec une version plus récente de Java ;
-- sous Windows seulement, `winutils.exe` et `hadoop.dll` (https://github.com/cdarlint/winutils, dossier `hadoop-3.3.5/bin`), à placer dans `C:\hadoop\bin`. Il faut ensuite créer la variable `HADOOP_HOME=C:\hadoop` et ajouter `C:\hadoop\bin` au `Path`.
+### Prérequis
 
-Puis les bibliothèques Python :
-```
+- Docker Desktop installé et démarré ;
+- Python installé sur le PC pour exécuter le tableau de bord Streamlit ;
+- Git pour récupérer le projet depuis GitHub.
+
+### Installation des dépendances du tableau de bord
+
+Depuis le dossier principal `projet-airbnb`, ouvrir un terminal et exécuter :
+
+```bash
 pip install -r requirements.txt
 ```
 
-## 6. Relancer le traitement
+Les dépendances nécessaires aux traitements Spark et à JupyterLab sont installées automatiquement lors de la construction de l'image Docker, grâce au fichier `cluster-airbnb/requirements-jupyter.txt`.
 
-Depuis le dossier `projet_airbnb`, lancez les scripts dans cet ordre :
+## 6. Relancer le traitement sur le cluster
 
+Les traitements sont exécutés dans un environnement distribué Docker comprenant :
+- un Spark Master ;
+- deux Spark Workers ;
+- un NameNode HDFS ;
+- deux DataNodes HDFS ;
+- un conteneur JupyterLab.
+
+### 6.1. Préparer les chemins
+
+Dans PowerShell, depuis n'importe quel dossier, définir les chemins du projet :
+
+```powershell
+$PROJET = "$HOME\Documents\projet-airbnb"
+$CLUSTER = "$PROJET\cluster-airbnb"
 ```
-python scripts/00_test_env.py
-python scripts/01_ingestion.py
-python scripts/02_transformation.py
-python scripts/03_analyse.py
-python scripts/04_explain.py
-python scripts/05_verification.py
+
+### 6.2. Préparer les données et les scripts
+
+Télécharger le ZIP des données depuis Maven Analytics, puis placer les fichiers `Listings.csv` et `Reviews.csv` dans :
+
+```text
+cluster-airbnb/data/airbnb/
 ```
 
-Pour tester d'abord la transformation sur 5 % des données (le résultat va dans `output/test/`) :
-```
-python scripts/02_transformation.py --echantillon
+Le fichier `taux_change.csv` doit également être présent dans ce dossier.
+
+Créer les dossiers nécessaires :
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$CLUSTER\data\airbnb"
+New-Item -ItemType Directory -Force -Path "$CLUSTER\notebooks\airbnb\scripts"
 ```
 
-Voici ce que chaque script doit afficher :
-- `00` : trois fichiers `OK`, puis `Lignes relues : 10` ;
-- `02` : 279 599 logements conservés et 113 rejetés (85 capacités nulles, 28 prix nuls), 5 372 983 avis conservés, 10 dossiers `city=...` dans `output/listings_clean`, et les lignes écartées dans `output/rejets_logements` et `output/rejets_avis` ;
-- `03` : `Contrôle logements : 274474 = 274474 = 274474`, `Contrôle avis : 5372983 = 5372983`, puis 4 fichiers CSV dans `output/resultats/` ;
-- `04` : deux `Exchange` dans le premier plan, et `PartitionFilters: [... (city = Paris)]` dans le second ;
-- `05` : pour Port Richmond (New York), un prix moyen de 50,6, un prix médian de 50, un prix médian par personne de 24, une note moyenne de 96,4 et un indice de 4,02.
+Copier les scripts du projet vers le dossier utilisé par Jupyter :
 
-## 7. Ouvrir le tableau de bord
-
+```powershell
+Copy-Item -Path "$PROJET\scripts\*" -Destination "$CLUSTER\notebooks\airbnb\scripts" -Recurse -Force
 ```
+
+Copier le fichier des taux de change :
+
+```powershell
+Copy-Item -Path "$PROJET\taux_change.csv" -Destination "$CLUSTER\data\airbnb\taux_change.csv" -Force
+
+Copy-Item -Path "$PROJET\taux_change.csv" -Destination "$CLUSTER\notebooks\airbnb\taux_change.csv" -Force
+```
+
+Vérifier que les trois fichiers de données sont présents :
+
+```powershell
+Get-ChildItem "$CLUSTER\data\airbnb"
+```
+
+### 6.3. Démarrer le cluster Docker
+
+Se placer dans le dossier du cluster :
+
+```powershell
+cd $CLUSTER
+```
+
+Construire les images et démarrer les services :
+
+```powershell
+docker compose --profile hdfs up -d --build
+```
+
+Vérifier l'état des conteneurs :
+
+```powershell
+docker compose --profile hdfs ps
+```
+
+Interfaces disponibles :
+
+- Spark Master : http://localhost:8080
+- JupyterLab : http://localhost:8888
+- HDFS NameNode : http://localhost:9870
+
+### 6.4. Envoyer les données dans HDFS
+
+Créer le dossier de destination dans HDFS :
+
+```powershell
+docker compose exec namenode hdfs dfs -mkdir -p /user/etudiant/airbnb/data
+```
+
+Envoyer les trois fichiers dans HDFS :
+
+```powershell
+docker compose exec namenode hdfs dfs -put -f /data/airbnb/Listings.csv /data/airbnb/Reviews.csv /data/airbnb/taux_change.csv /user/etudiant/airbnb/data/
+```
+
+Vérifier que les fichiers ont bien été transférés :
+
+```powershell
+docker compose exec namenode hdfs dfs -ls -h /user/etudiant/airbnb/data
+```
+
+### 6.5. Lancer les traitements Spark
+
+Les scripts doivent être exécutés dans le conteneur Jupyter, et non directement avec Python sur Windows.
+
+Depuis le dossier `cluster-airbnb`, lancer les scripts un par un, dans cet ordre :
+
+**1. Vérification de l'environnement**
+
+```powershell
+docker compose exec jupyter python3 /opt/kit/notebooks/airbnb/scripts/00_test_env.py
+```
+
+**2. Ingestion des données**
+
+```powershell
+docker compose exec jupyter python3 /opt/kit/notebooks/airbnb/scripts/01_ingestion.py
+```
+
+**3. Transformation et nettoyage**
+
+Pour tester d'abord la transformation sur un échantillon :
+
+```powershell
+docker compose exec jupyter python3 /opt/kit/notebooks/airbnb/scripts/02_transformation.py --echantillon
+```
+
+Puis lancer le traitement complet :
+
+```powershell
+docker compose exec jupyter python3 /opt/kit/notebooks/airbnb/scripts/02_transformation.py
+```
+
+**4. Analyse avec Spark SQL et export des résultats**
+
+```powershell
+docker compose exec jupyter python3 /opt/kit/notebooks/airbnb/scripts/03_analyse.py
+```
+
+**5. Explication du plan d'exécution et du partitionnement**
+
+```powershell
+docker compose exec jupyter python3 /opt/kit/notebooks/airbnb/scripts/04_explain.py
+```
+
+**6. Vérification des résultats**
+
+```powershell
+docker compose exec jupyter python3 /opt/kit/notebooks/airbnb/scripts/05_verification.py
+```
+
+### 6.6. Récupérer les résultats pour Streamlit
+
+Les résultats générés par Spark sont enregistrés dans :
+
+```text
+cluster-airbnb/output/airbnb/resultats/
+```
+
+Pour les utiliser dans le tableau de bord, les copier vers le dossier principal du projet :
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$PROJET\output\airbnb\resultats"
+
+Copy-Item -Path "$CLUSTER\output\airbnb\resultats\*.csv" -Destination "$PROJET\output\airbnb\resultats" -Force
+```
+
+Les quatre fichiers CSV attendus sont :
+- `par_ville.csv`
+- `ville_type.csv`
+- `quartiers.csv`
+- `avis_annee.csv`
+
+## 7. Résultats obtenus et vérifications
+
+Les traitements ont été exécutés avec succès sur le cluster distribué.
+
+### 7.1. Ingestion
+
+- Listings : 279 712 lignes et 33 colonnes.
+- Reviews : 5 373 143 lignes et 4 colonnes.
+- 10 villes analysées.
+
+### 7.2. Transformation
+
+- Logements initiaux : 279 712.
+- Doublons supprimés : 0.
+- Lignes rejetées : 113.
+  - 85 logements avec une capacité nulle.
+  - 28 logements avec un prix nul.
+- Logements conservés : 279 599.
+- Prix atypiques : 5 131.
+- Logements sans note : 91 292.
+- Avis conservés : 5 372 983.
+
+### 7.3. Analyse
+
+Le traitement a généré quatre fichiers CSV :
+
+- `par_ville.csv` : 10 lignes ;
+- `ville_type.csv` : 40 lignes ;
+- `quartiers.csv` : 559 lignes ;
+- `avis_annee.csv` : 123 lignes.
+
+Le classement obtenu met notamment en évidence :
+- Mexico City : indice qualité-prix de 7,46 ;
+- Istanbul : 7,05 ;
+- Bangkok : 6,48 ;
+- New York : 2,29.
+
+### 7.4. Exécution distribuée
+
+Le traitement a également permis de vérifier :
+- la lecture des données avec 4 partitions ;
+- l'utilisation de 200 partitions lors du shuffle ;
+- le partition pruning sur la ville de Paris.
+
+### 7.5. Vérification manuelle
+
+Pour le quartier Port Richmond à New York, les résultats obtenus sont :
+
+- Nombre de logements : 5 ;
+- Prix moyen : 50,6 ;
+- Prix médian : 50 ;
+- Prix médian par personne : 24 ;
+- Note moyenne : 96,4 ;
+- Indice qualité-prix : 4,02.
+
+## 8. Ouvrir le tableau de bord
+
+Depuis le dossier principal `projet-airbnb`, exécuter :
+
+```bash
 streamlit run app/dashboard.py
 ```
 
-La page s'ouvre sur http://localhost:8501. Elle lit seulement les CSV de `output/resultats/`, donc Spark n'a pas besoin de tourner.
+La page s'ouvre sur :
 
-Le tableau de bord a trois pages :
-- Villes : le classement des 10 villes et une carte du monde, avec un filtre par type de logement ;
-- Quartiers : on choisit une ville et un type de logement, puis on voit le podium et le top 10 des quartiers ;
-- Avis : l'évolution du nombre d'avis chaque année, pour les 10 villes ou pour les villes choisies.
+http://localhost:8501
+
+Le tableau de bord lit les fichiers CSV du dossier `output/airbnb/resultats/`. Spark et Docker n'ont donc pas besoin de tourner pour consulter les résultats déjà exportés.
+
+Le tableau de bord comporte trois pages :
+
+- **Villes** : classement des 10 villes et carte du monde, avec un filtre par type de logement ;
+- **Quartiers** : choix d'une ville et d'un type de logement, puis affichage du podium et du top 10 des quartiers ;
+- **Avis** : évolution du nombre d'avis chaque année, pour les 10 villes ou pour les villes choisies.
 
 En haut de la page, on peut afficher les prix en dollars, en euros, en dirhams ou dans la monnaie de chaque ville. Les calculs et le classement restent en dollars.
+
+## 9. Arrêter le cluster
+
+Pour arrêter les conteneurs sans supprimer les données persistantes :
+
+```powershell
+docker compose stop
+```
+
+Pour redémarrer ultérieurement les services :
+
+```powershell
+docker compose --profile hdfs up -d
+```

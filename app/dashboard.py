@@ -5,7 +5,7 @@ import streamlit as st
 
 st.set_page_config(page_title="Airbnb · Qualité-prix", layout="wide")
 
-DOSSIER = Path(__file__).resolve().parent.parent / "output" / "resultats"
+DOSSIER = Path(__file__).resolve().parent.parent / "output" / "airbnb" / "resultats"
 
 # ---------- Données exportées par Spark (03_analyse.py) ----------
 # Les tables sont déjà calculées au bon niveau : Streamlit filtre et affiche,
@@ -15,9 +15,9 @@ ville_type = pd.read_csv(DOSSIER / "ville_type.csv")
 quartiers = pd.read_csv(DOSSIER / "quartiers.csv")
 avis_annee = pd.read_csv(DOSSIER / "avis_annee.csv")
 # Taux du dollar vers la devise d'affichage (même date que taux_change.csv)
-devises = pd.read_csv(DOSSIER.parent.parent / "devises.csv").set_index("devise")
+devises = pd.read_csv(Path(__file__).resolve().parent.parent / "devises.csv").set_index("devise")
 # Pour l'option « Locale » : le taux de chaque ville vers le dollar (celui de Spark)
-taux_ville = pd.read_csv(DOSSIER.parent.parent / "taux_change.csv").set_index("city")["taux_usd"]
+taux_ville = pd.read_csv(Path(__file__).resolve().parent.parent / "taux_change.csv").set_index("city")["taux_usd"]
 SYMB_LOCAL = {"Paris": "€", "Rome": "€", "New York": "$", "Sydney": "A$",
               "Rio de Janeiro": "R$", "Istanbul": "₺", "Mexico City": "MX$",
               "Bangkok": "฿", "Cape Town": "R", "Hong Kong": "HK$"}

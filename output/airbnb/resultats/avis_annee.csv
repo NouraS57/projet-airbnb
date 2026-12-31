@@ -1,0 +1,124 @@
+city,annee,nb_avis
+Bangkok,2010,2
+Bangkok,2011,19
+Bangkok,2012,336
+Bangkok,2013,1121
+Bangkok,2014,3180
+Bangkok,2015,10964
+Bangkok,2016,24762
+Bangkok,2017,43264
+Bangkok,2018,65055
+Bangkok,2019,100691
+Bangkok,2020,34075
+Bangkok,2021,873
+Cape Town,2010,6
+Cape Town,2011,26
+Cape Town,2012,174
+Cape Town,2013,620
+Cape Town,2014,2614
+Cape Town,2015,8451
+Cape Town,2016,22510
+Cape Town,2017,44095
+Cape Town,2018,61573
+Cape Town,2019,92678
+Cape Town,2020,59856
+Cape Town,2021,9733
+Hong Kong,2011,110
+Hong Kong,2012,337
+Hong Kong,2013,981
+Hong Kong,2014,2272
+Hong Kong,2015,6239
+Hong Kong,2016,13036
+Hong Kong,2017,24665
+Hong Kong,2018,35893
+Hong Kong,2019,38568
+Hong Kong,2020,10812
+Hong Kong,2021,1315
+Istanbul,2010,13
+Istanbul,2011,138
+Istanbul,2012,709
+Istanbul,2013,1987
+Istanbul,2014,5469
+Istanbul,2015,11786
+Istanbul,2016,8910
+Istanbul,2017,13177
+Istanbul,2018,31545
+Istanbul,2019,64030
+Istanbul,2020,47942
+Istanbul,2021,8307
+Mexico City,2011,60
+Mexico City,2012,345
+Mexico City,2013,940
+Mexico City,2014,2387
+Mexico City,2015,6776
+Mexico City,2016,20723
+Mexico City,2017,49067
+Mexico City,2018,100043
+Mexico City,2019,171282
+Mexico City,2020,111430
+Mexico City,2021,14531
+New York,2009,93
+New York,2010,711
+New York,2011,3008
+New York,2012,6293
+New York,2013,12202
+New York,2014,23976
+New York,2015,47962
+New York,2016,82958
+New York,2017,119926
+New York,2018,177846
+New York,2019,250469
+New York,2020,112173
+New York,2021,10110
+Paris,2009,11
+Paris,2010,381
+Paris,2011,1501
+Paris,2012,5226
+Paris,2013,13759
+Paris,2014,35313
+Paris,2015,80212
+Paris,2016,122987
+Paris,2017,184775
+Paris,2018,265745
+Paris,2019,351388
+Paris,2020,140821
+Paris,2021,11608
+Rio de Janeiro,2010,30
+Rio de Janeiro,2011,329
+Rio de Janeiro,2012,1705
+Rio de Janeiro,2013,4299
+Rio de Janeiro,2014,9181
+Rio de Janeiro,2015,15737
+Rio de Janeiro,2016,29858
+Rio de Janeiro,2017,39320
+Rio de Janeiro,2018,49762
+Rio de Janeiro,2019,89118
+Rio de Janeiro,2020,67050
+Rio de Janeiro,2021,16885
+Rome,2008,2
+Rome,2009,10
+Rome,2010,68
+Rome,2011,825
+Rome,2012,4076
+Rome,2013,12328
+Rome,2014,30962
+Rome,2015,73418
+Rome,2016,134280
+Rome,2017,188601
+Rome,2018,250030
+Rome,2019,330923
+Rome,2020,85598
+Rome,2021,2079
+Sydney,2009,1
+Sydney,2010,25
+Sydney,2011,237
+Sydney,2012,721
+Sydney,2013,2285
+Sydney,2014,6778
+Sydney,2015,18787
+Sydney,2016,41730
+Sydney,2017,70308
+Sydney,2018,104982
+Sydney,2019,144280
+Sydney,2020,85552
+Sydney,2021,6866

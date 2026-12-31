@@ -1,21 +1,17 @@
 import sys
-from pathlib import Path
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import functions as F
+from config import DATA, TAUX, OUTPUT, session
 
-ROOT = Path(__file__).resolve().parent.parent
 
 # Mode test : python scripts/02_transformation.py --echantillon
 TEST = "--echantillon" in sys.argv
-SORTIE = ROOT / "output" / ("test" if TEST else ".")
+SORTIE = OUTPUT + ("/test" if TEST else "")
 
 # Un prix est "atypique" hors des percentiles 1 % et 99 % de sa ville et de
 # son type de logement (convention statistique, à ajuster selon le métier)
 BAS, HAUT = 0.01, 0.99
 
-spark = (SparkSession.builder.appName("02_transformation")
-         .master("local[*]")
-         .config("spark.driver.memory", "4g")
-         .getOrCreate())
+spark = session("02_transformation")
 spark.sparkContext.setLogLevel("ERROR")
 
 
@@ -30,8 +26,8 @@ def lire_csv(chemin):
             .csv(str(chemin)))
 
 
-listings = lire_csv(ROOT / "data" / "Listings.csv")
-reviews = lire_csv(ROOT / "data" / "Reviews.csv")
+listings = lire_csv(DATA + "/Listings.csv")
+reviews = lire_csv(DATA + "/Reviews.csv")
 if TEST:
     listings = listings.sample(fraction=0.05, seed=42)
     reviews = reviews.sample(fraction=0.05, seed=42)
@@ -70,7 +66,7 @@ n_final = df.count()
 n_rejets = rejets.count()
 
 # 4) Conversion en dollars (jointure avec la table des taux)
-taux = (spark.read.csv(str(ROOT / "taux_change.csv"),
+taux = (spark.read.csv(TAUX,
                        header=True, inferSchema=True)
         .select("city", "taux_usd"))
 df = (df.join(F.broadcast(taux), "city", "inner")
@@ -120,16 +116,16 @@ print("Au départ :", n_avis, "| Rejetés :", rejets_avis.count(),
       "| Conservés :", n_avis_final)
 
 # ---------- PARQUET ----------
-df.write.mode("overwrite").partitionBy("city").parquet(str(SORTIE / "listings_clean"))
-avis.write.mode("overwrite").parquet(str(SORTIE / "reviews_clean"))
+df.write.mode("overwrite").partitionBy("city").parquet(SORTIE + "/listings_clean")
+avis.write.mode("overwrite").parquet(SORTIE + "/reviews_clean")
 # Traçabilité : les lignes écartées sont gardées, avec leur motif
-rejets.write.mode("overwrite").parquet(str(SORTIE / "rejets_logements"))
-rejets_avis.write.mode("overwrite").parquet(str(SORTIE / "rejets_avis"))
+rejets.write.mode("overwrite").parquet(SORTIE + "/rejets_logements")
+rejets_avis.write.mode("overwrite").parquet(SORTIE + "/rejets_avis")
 
 # Relecture de contrôle
-controle = spark.read.parquet(str(SORTIE / "listings_clean"))
+controle = spark.read.parquet(SORTIE + "/listings_clean")
 controle.printSchema()
 controle.show(5, False)
-print("Parquet écrit dans :", SORTIE.resolve())
+print("Parquet écrit dans :", SORTIE)
 
 spark.stop()

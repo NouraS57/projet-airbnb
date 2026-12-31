@@ -1,3 +1,21 @@
+# Données volumineuses
 data/
-output/
+**/data/
+
+# Résultats temporaires du cluster
+cluster-airbnb/output/
+
+# Résultats finaux à conserver sur GitHub
+output/*
+!output/airbnb/
+output/airbnb/*
+!output/airbnb/resultats/
+output/airbnb/resultats/*
+!output/airbnb/resultats/*.csv
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Captures du rapport
 captures_rapport/

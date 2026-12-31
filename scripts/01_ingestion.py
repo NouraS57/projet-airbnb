@@ -1,12 +1,7 @@
-from pathlib import Path
-from pyspark.sql import SparkSession
+from config import DATA, TAUX, session
 
-ROOT = Path(__file__).resolve().parent.parent
 
-spark = (SparkSession.builder.appName("01_ingestion")
-         .master("local[*]")
-         .config("spark.driver.memory", "4g")
-         .getOrCreate())
+spark = session("01_ingestion")
 
 
 def lire_csv(chemin):
@@ -20,8 +15,8 @@ def lire_csv(chemin):
             .csv(str(chemin)))
 
 
-listings = lire_csv(ROOT / "data" / "Listings.csv")
-reviews = lire_csv(ROOT / "data" / "Reviews.csv")
+listings = lire_csv(DATA + "/Listings.csv")
+reviews = lire_csv(DATA + "/Reviews.csv")
 
 for nom, df in [("LISTINGS", listings), ("REVIEWS", reviews)]:
     print(f"\n===== {nom} =====")
@@ -32,7 +27,7 @@ print("\nVilles des logements :")
 listings.groupBy("city").count().orderBy("count", ascending=False).show(20, False)
 
 # Les villes de taux_change.csv correspondent-elles à celles des données ?
-taux = spark.read.csv(str(ROOT / "taux_change.csv"), header=True, inferSchema=True)
+taux = spark.read.csv(TAUX, header=True, inferSchema=True)
 print("Villes sans taux (le tableau doit être vide) :")
 listings.select("city").distinct().join(taux, "city", "left_anti").show(20, False)
 

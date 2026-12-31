@@ -1,23 +1,19 @@
 import csv
 import os
-from pathlib import Path
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import functions as F
+from config import OUTPUT, RESULTATS, session
 
-ROOT = Path(__file__).resolve().parent.parent
-DOSSIER = ROOT / "output" / "resultats"
+DOSSIER = RESULTATS
 
 # Un quartier n'entre dans le classement que s'il a assez de logements notés
 MIN_NOTES = 30
 
-spark = (SparkSession.builder.appName("03_analyse")
-         .master("local[*]")
-         .config("spark.driver.memory", "4g")
-         .getOrCreate())
+spark = session("03_analyse")
 spark.sparkContext.setLogLevel("ERROR")
 
 # ---------- 1. LIRE LES DONNÉES PRÉPARÉES ----------
-logements = spark.read.parquet(str(ROOT / "output" / "listings_clean"))
-avis = spark.read.parquet(str(ROOT / "output" / "reviews_clean"))
+logements = spark.read.parquet(OUTPUT + "/listings_clean")
+avis = spark.read.parquet(OUTPUT + "/reviews_clean")
 logements.createOrReplaceTempView("logements")
 avis.createOrReplaceTempView("avis")
 print("Logements :", logements.count(), "| Avis :", avis.count())

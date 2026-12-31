@@ -1,0 +1,560 @@
+city,room_type,neighbourhood,nb_logements,nb_notes,prix_median,prix_median_personne,note_moyenne,indice_qp,rang
+Bangkok,Entire place,Bang Sue,170,124,23.35,8.97,95.0,10.59,1
+Bangkok,Entire place,Phasi Charoen,103,68,28.35,9.45,91.0,9.63,2
+Bangkok,Entire place,Wang Thong Lang,77,41,23.35,9.94,91.2,9.18,3
+Bangkok,Entire place,Bang Na,346,245,26.35,10.34,93.4,9.04,4
+Bangkok,Entire place,Bang Phlat,133,62,26.68,10.69,92.2,8.63,5
+Bangkok,Entire place,Lak Si,55,39,26.68,10.84,93.0,8.58,6
+Bangkok,Entire place,Bang Kapi,172,89,28.05,11.12,94.3,8.48,7
+Bangkok,Entire place,Thon buri,142,95,33.32,11.51,96.5,8.39,8
+Bangkok,Entire place,Phaya Thai,247,179,41.99,12.61,95.4,7.57,9
+Bangkok,Entire place,Phra Khanong,418,273,30.02,12.49,93.6,7.5,10
+Bangkok,Entire place,Khlong Toei,1640,1217,33.72,12.63,93.7,7.42,11
+Bangkok,Entire place,Pra Wet,86,48,40.03,12.51,92.5,7.39,12
+Bangkok,Entire place,Sathon,506,389,36.69,12.79,94.1,7.36,13
+Bangkok,Entire place,Chatu Chak,345,225,35.32,13.16,95.1,7.22,14
+Bangkok,Entire place,Huai Khwang,1016,688,33.92,13.01,93.8,7.21,15
+Bangkok,Entire place,Pom Prap Sattru Phai,41,30,43.03,13.34,94.4,7.08,16
+Bangkok,Entire place,Din Daeng,290,190,34.99,13.34,94.4,7.07,17
+Bangkok,Entire place,Suanluang,250,156,35.06,13.34,92.9,6.96,18
+Bangkok,Entire place,Khlong San,248,186,41.53,14.18,93.9,6.62,19
+Bangkok,Entire place,Ratchathewi,815,590,45.03,14.58,92.7,6.35,20
+Bangkok,Entire place,Bang Kho laen,97,68,33.36,14.85,93.2,6.27,21
+Bangkok,Entire place,Lat Krabang,118,55,33.36,15.01,92.2,6.14,22
+Bangkok,Entire place,Yan na wa,136,64,50.0,15.59,94.4,6.06,23
+Bangkok,Entire place,Phra Nakhon,88,52,65.04,17.65,91.7,5.2,24
+Bangkok,Entire place,Vadhana,1528,979,50.03,18.51,93.7,5.06,25
+Bangkok,Entire place,Bang Rak,401,269,66.04,18.62,93.5,5.02,26
+Bangkok,Entire place,Parthum Wan,325,222,66.71,21.91,92.6,4.23,27
+Bangkok,Hotel room,Phaya Thai,45,39,23.35,11.34,89.9,7.93,1
+Bangkok,Hotel room,Phra Nakhon,116,84,41.69,14.15,92.3,6.53,2
+Bangkok,Hotel room,Ratchathewi,103,82,36.69,14.78,90.0,6.09,3
+Bangkok,Hotel room,Vadhana,152,87,43.36,15.48,89.9,5.81,4
+Bangkok,Hotel room,Sathon,54,40,31.69,15.85,89.2,5.63,5
+Bangkok,Hotel room,Bang Rak,90,55,39.99,18.35,93.5,5.09,6
+Bangkok,Hotel room,Parthum Wan,59,40,40.76,20.38,94.1,4.62,7
+Bangkok,Hotel room,Khlong Toei,140,84,59.24,27.87,91.2,3.27,8
+Bangkok,Private room,Lat Krabang,117,62,28.72,11.01,91.1,8.27,1
+Bangkok,Private room,Lak Si,83,38,25.98,11.68,95.6,8.18,2
+Bangkok,Private room,Bang Phlat,106,43,26.68,11.68,93.8,8.03,3
+Bangkok,Private room,Bang Kapi,144,50,24.98,12.01,89.5,7.45,4
+Bangkok,Private room,Din Daeng,223,115,29.99,12.51,92.9,7.43,5
+Bangkok,Private room,Bang Khen,80,32,26.35,12.51,92.2,7.37,6
+Bangkok,Private room,Don Mueang,138,81,26.68,12.51,91.9,7.35,7
+Bangkok,Private room,Bang Na,208,69,33.36,13.34,95.5,7.16,8
+Bangkok,Private room,Bang Sue,106,48,33.32,13.51,95.7,7.08,9
+Bangkok,Private room,Thon buri,103,50,33.36,13.08,91.8,7.02,10
+Bangkok,Private room,Huai Khwang,384,207,30.02,13.34,92.7,6.95,11
+Bangkok,Private room,Sathon,259,137,30.02,13.93,93.0,6.68,12
+Bangkok,Private room,Phra Nakhon,452,265,36.69,13.77,88.3,6.41,13
+Bangkok,Private room,Suanluang,184,55,30.02,14.5,91.8,6.33,14
+Bangkok,Private room,Khlong San,191,98,33.36,15.01,93.9,6.26,15
+Bangkok,Private room,Ratchathewi,372,213,40.03,15.01,91.8,6.12,16
+Bangkok,Private room,Yan na wa,76,31,30.02,15.01,91.5,6.09,17
+Bangkok,Private room,Phra Khanong,241,91,33.02,15.0,90.9,6.06,18
+Bangkok,Private room,Bangkok Noi,106,42,39.69,15.85,95.1,6.0,19
+Bangkok,Private room,Chatu Chak,265,101,33.36,15.85,92.3,5.83,20
+Bangkok,Private room,Samphanthawong,61,32,53.37,16.68,94.3,5.65,21
+Bangkok,Private room,Phaya Thai,213,128,41.69,16.68,93.1,5.58,22
+Bangkok,Private room,Bang Rak,492,267,40.76,16.68,91.0,5.45,23
+Bangkok,Private room,Pom Prap Sattru Phai,77,37,50.0,18.35,95.6,5.21,24
+Bangkok,Private room,Khlong Toei,514,239,40.03,18.01,92.6,5.14,25
+Bangkok,Private room,Vadhana,667,299,41.69,18.35,91.5,4.98,26
+Bangkok,Private room,Dusit,78,31,39.26,19.63,91.5,4.66,27
+Bangkok,Private room,Parthum Wan,159,68,60.04,23.35,90.2,3.86,28
+Bangkok,Shared room,Ratchathewi,73,31,14.01,3.75,95.5,25.46,1
+Bangkok,Shared room,Bang Rak,75,49,13.34,9.99,94.6,9.47,2
+Bangkok,Shared room,Vadhana,69,42,12.67,10.24,89.3,8.72,3
+Bangkok,Shared room,Phra Nakhon,141,53,18.35,17.51,93.3,5.33,4
+Cape Town,Entire place,Ward 8,49,31,43.26,13.98,94.8,6.78,1
+Cape Town,Entire place,Ward 2,62,40,39.93,13.98,88.8,6.35,2
+Cape Town,Entire place,Ward 103,45,34,59.9,15.53,93.0,5.99,3
+Cape Town,Entire place,Ward 85,57,43,66.09,16.64,96.7,5.81,4
+Cape Town,Entire place,Ward 5,49,37,43.92,16.64,96.3,5.79,5
+Cape Town,Entire place,Ward 57,284,225,53.24,16.64,95.2,5.72,6
+Cape Town,Entire place,Ward 70,98,72,49.91,16.64,95.1,5.72,7
+Cape Town,Entire place,Ward 53,112,74,43.92,16.64,94.1,5.65,8
+Cape Town,Entire place,Ward 21,94,70,43.92,17.64,94.5,5.36,9
+Cape Town,Entire place,Ward 113,155,96,56.57,18.3,94.5,5.16,10
+Cape Town,Entire place,Ward 1,131,68,56.57,18.85,94.8,5.03,11
+Cape Town,Entire place,Ward 83,203,150,66.55,18.86,93.6,4.96,12
+Cape Town,Entire place,Ward 58,256,210,60.83,19.97,96.3,4.82,13
+Cape Town,Entire place,Ward 105,61,44,66.55,19.97,95.6,4.79,14
+Cape Town,Entire place,Ward 64,725,593,79.86,19.97,95.5,4.78,15
+Cape Town,Entire place,Ward 112,66,49,59.9,21.3,95.7,4.49,16
+Cape Town,Entire place,Ward 15,252,170,66.55,21.21,95.1,4.49,17
+Cape Town,Entire place,Ward 109,44,31,79.86,22.6,97.6,4.32,18
+Cape Town,Entire place,Ward 107,354,256,83.19,21.63,92.4,4.27,19
+Cape Town,Entire place,Ward 100,225,151,85.85,21.87,92.3,4.22,20
+Cape Town,Entire place,Ward 84,214,147,79.86,23.3,96.4,4.14,21
+Cape Town,Entire place,Ward 55,382,286,79.86,22.94,93.4,4.07,22
+Cape Town,Entire place,Ward 23,824,616,84.99,23.3,94.3,4.05,23
+Cape Town,Entire place,Ward 61,661,556,103.15,24.34,96.9,3.98,24
+Cape Town,Entire place,Ward 73,172,132,90.51,24.96,96.0,3.85,25
+Cape Town,Entire place,Ward 4,160,109,99.83,25.64,95.1,3.71,26
+Cape Town,Entire place,Ward 59,416,321,86.52,26.62,96.3,3.62,27
+Cape Town,Entire place,Ward 115,2688,2285,69.41,26.29,93.3,3.55,28
+Cape Town,Entire place,Ward 77,923,771,83.19,27.25,95.3,3.5,29
+Cape Town,Entire place,Ward 69,338,235,153.07,28.29,97.5,3.45,30
+Cape Town,Entire place,Ward 71,245,180,154.8,29.12,97.0,3.33,31
+Cape Town,Entire place,Ward 74,757,566,137.83,30.9,95.9,3.1,32
+Cape Town,Entire place,Ward 62,464,324,199.65,39.93,96.9,2.43,33
+Cape Town,Entire place,Ward 54,1963,1563,174.63,42.59,95.1,2.23,34
+Cape Town,Hotel room,Ward 115,83,36,159.72,63.03,89.3,1.42,1
+Cape Town,Private room,Ward 3,55,31,30.61,13.31,82.9,6.23,1
+Cape Town,Private room,Ward 57,195,129,26.62,15.97,94.0,5.88,2
+Cape Town,Private room,Ward 113,123,67,29.95,16.64,92.7,5.57,3
+Cape Town,Private room,Ward 21,78,38,39.93,17.24,95.2,5.52,4
+Cape Town,Private room,Ward 55,84,44,35.8,17.14,94.2,5.5,5
+Cape Town,Private room,Ward 53,87,42,37.2,16.64,90.3,5.43,6
+Cape Town,Private room,Ward 58,103,67,33.28,18.14,91.5,5.04,7
+Cape Town,Private room,Ward 107,162,73,36.6,18.3,91.2,4.98,8
+Cape Town,Private room,Ward 84,103,39,45.19,19.97,95.5,4.78,9
+Cape Town,Private room,Ward 77,272,179,36.6,20.3,95.4,4.7,10
+Cape Town,Private room,Ward 1,66,30,39.93,19.64,91.9,4.68,11
+Cape Town,Private room,Ward 64,183,112,41.59,21.63,94.7,4.38,12
+Cape Town,Private room,Ward 69,75,47,48.91,23.3,96.8,4.15,13
+Cape Town,Private room,Ward 70,76,41,46.59,22.18,92.0,4.15,14
+Cape Town,Private room,Ward 61,146,106,56.57,23.3,95.5,4.1,15
+Cape Town,Private room,Ward 4,105,59,46.59,23.3,94.4,4.05,16
+Cape Town,Private room,Ward 59,120,67,39.6,23.13,93.7,4.05,17
+Cape Town,Private room,Ward 23,197,104,46.59,22.96,91.3,3.98,18
+Cape Town,Private room,Ward 71,51,33,56.57,23.77,94.1,3.96,19
+Cape Town,Private room,Ward 15,107,48,59.9,24.96,96.7,3.88,20
+Cape Town,Private room,Ward 115,445,242,43.26,23.29,90.0,3.86,21
+Cape Town,Private room,Ward 100,108,47,56.57,24.96,91.3,3.66,22
+Cape Town,Private room,Ward 62,125,65,51.91,26.62,95.8,3.6,23
+Cape Town,Private room,Ward 74,187,80,79.86,34.1,95.4,2.8,24
+Cape Town,Private room,Ward 54,432,232,71.21,33.34,92.6,2.78,25
+Hong Kong,Entire place,North,118,65,52.75,22.96,93.2,4.06,1
+Hong Kong,Entire place,Sham Shui Po,57,34,59.33,21.41,85.9,4.01,2
+Hong Kong,Entire place,Yau Tsim Mong,706,497,77.39,22.57,90.5,4.01,3
+Hong Kong,Entire place,Yuen Long,90,43,62.94,26.06,93.6,3.59,4
+Hong Kong,Entire place,Islands,200,153,109.64,27.41,90.4,3.3,5
+Hong Kong,Entire place,Kowloon City,134,82,118.79,27.09,86.9,3.21,6
+Hong Kong,Entire place,Wan Chai,513,233,83.84,30.64,93.3,3.05,7
+Hong Kong,Entire place,Eastern,105,61,99.7,36.12,92.8,2.57,8
+Hong Kong,Entire place,Central & Western,499,321,99.06,38.7,91.9,2.37,9
+Hong Kong,Hotel room,Yau Tsim Mong,152,130,51.59,22.57,87.4,3.87,1
+Hong Kong,Private room,Yau Tsim Mong,1932,1183,42.82,20.64,87.4,4.24,1
+Hong Kong,Private room,Wan Chai,792,171,33.28,21.41,88.1,4.12,2
+Hong Kong,Private room,Kowloon City,161,50,34.31,21.84,87.7,4.01,3
+Hong Kong,Private room,Eastern,141,54,36.12,21.28,84.9,3.99,4
+Hong Kong,Private room,Central & Western,381,111,34.83,27.09,89.7,3.31,5
+Hong Kong,Private room,Sai Kung,54,43,49.01,30.96,96.8,3.13,6
+Hong Kong,Private room,Islands,79,64,70.94,32.89,93.5,2.84,7
+Hong Kong,Shared room,Yau Tsim Mong,184,96,22.96,14.19,93.0,6.56,1
+Hong Kong,Shared room,Wan Chai,107,55,20.64,18.06,91.9,5.09,2
+Istanbul,Entire place,Esenyurt,500,162,38.66,10.36,85.3,8.24,1
+Istanbul,Entire place,Maltepe,140,72,34.9,11.59,95.4,8.23,2
+Istanbul,Entire place,Umraniye,107,59,44.91,11.82,95.4,8.07,3
+Istanbul,Entire place,Avcilar,128,59,43.11,11.16,87.8,7.87,4
+Istanbul,Entire place,Beyoglu,4063,2874,43.66,12.52,91.8,7.33,5
+Istanbul,Entire place,Kagithane,280,92,48.67,12.51,91.6,7.32,6
+Istanbul,Entire place,Fatih,1198,787,48.67,12.45,90.3,7.25,7
+Istanbul,Entire place,Bakirkoy,102,58,51.59,12.98,90.3,6.95,8
+Istanbul,Entire place,Pendik,86,41,34.76,12.65,85.7,6.77,9
+Istanbul,Entire place,Eyup,108,44,50.06,13.77,92.7,6.73,10
+Istanbul,Entire place,Bagcilar,173,72,46.44,13.21,88.8,6.72,11
+Istanbul,Entire place,Kadikoy,845,537,43.66,13.91,93.4,6.71,12
+Istanbul,Entire place,Bahcelievler,80,38,43.66,13.77,91.9,6.67,13
+Istanbul,Entire place,Atasehir,205,109,43.66,14.65,94.4,6.44,14
+Istanbul,Entire place,Sisli,1938,909,56.04,14.95,90.6,6.06,15
+Istanbul,Entire place,Sile,106,52,83.57,15.06,91.1,6.05,16
+Istanbul,Entire place,Uskudar,196,96,52.28,15.61,92.6,5.93,17
+Istanbul,Entire place,Kucukcekmece,74,30,46.44,15.44,90.7,5.88,18
+Istanbul,Entire place,Basaksehir,238,91,61.88,15.49,86.8,5.6,19
+Istanbul,Entire place,Besiktas,731,431,55.62,17.14,94.0,5.48,20
+Istanbul,Entire place,Adalar,122,89,70.36,18.08,93.8,5.19,21
+Istanbul,Entire place,Kartal,84,31,42.97,19.4,88.2,4.55,22
+Istanbul,Entire place,Sariyer,135,62,82.6,21.18,92.8,4.38,23
+Istanbul,Hotel room,Fatih,323,201,37.41,15.16,86.7,5.72,1
+Istanbul,Hotel room,Beyoglu,204,113,44.91,15.99,88.2,5.51,2
+Istanbul,Private room,Uskudar,479,126,15.43,10.43,93.2,8.94,1
+Istanbul,Private room,Eyup,109,30,17.38,10.66,92.9,8.71,2
+Istanbul,Private room,Kagithane,325,67,13.91,10.43,90.9,8.71,3
+Istanbul,Private room,Bahcelievler,134,37,18.63,10.29,89.0,8.65,4
+Istanbul,Private room,Maltepe,220,55,17.38,11.12,95.9,8.62,5
+Istanbul,Private room,Kadikoy,1296,477,18.63,11.2,93.8,8.38,6
+Istanbul,Private room,Atasehir,154,37,16.69,11.12,91.9,8.27,7
+Istanbul,Private room,Esenyurt,179,40,20.58,10.29,80.9,7.86,8
+Istanbul,Private room,Pendik,124,57,24.89,11.82,89.9,7.61,9
+Istanbul,Private room,Sisli,1365,403,20.58,12.51,92.0,7.36,10
+Istanbul,Private room,Beyoglu,2175,992,25.72,12.52,90.0,7.19,11
+Istanbul,Private room,Sariyer,146,50,24.89,13.91,94.3,6.78,12
+Istanbul,Private room,Bakirkoy,146,40,25.86,13.91,93.4,6.72,13
+Istanbul,Private room,Besiktas,828,249,22.67,13.91,92.2,6.63,14
+Istanbul,Private room,Fatih,1642,620,33.51,14.32,89.0,6.21,15
+Istanbul,Private room,Adalar,58,34,48.67,17.38,94.6,5.44,16
+Istanbul,Shared room,Beyoglu,135,40,15.43,10.29,89.6,8.71,1
+Mexico City,Entire place,Iztacalco,104,82,27.11,7.39,95.1,12.87,1
+Mexico City,Entire place,Iztapalapa,86,48,24.65,7.4,94.4,12.76,2
+Mexico City,Entire place,Gustavo A. Madero,138,95,29.57,8.01,93.0,11.61,3
+Mexico City,Entire place,Venustiano Carranza,221,181,28.69,8.26,94.5,11.44,4
+Mexico City,Entire place,Azcapotzalco,98,68,34.5,9.86,94.9,9.62,5
+Mexico City,Entire place,Xochimilco,53,36,37.31,9.86,94.3,9.56,6
+Mexico City,Entire place,Tlalpan,269,196,34.5,9.86,93.4,9.48,7
+Mexico City,Entire place,La Magdalena Contreras,46,34,36.97,11.27,95.7,8.49,8
+Mexico City,Entire place,Benito Juarez,1474,1173,39.43,11.88,95.2,8.02,9
+Mexico City,Entire place,Coyoacan,550,465,40.42,12.82,95.5,7.45,10
+Mexico City,Entire place,Alvaro Obregon,443,337,44.36,13.56,96.0,7.08,11
+Mexico City,Entire place,Cuauhtemoc,4513,3904,49.29,14.3,95.3,6.66,12
+Mexico City,Entire place,Cuajimalpa de Morelos,321,226,54.17,17.25,94.9,5.5,13
+Mexico City,Entire place,Miguel Hidalgo,2004,1591,59.49,18.07,95.5,5.29,14
+Mexico City,Hotel room,Cuauhtemoc,114,84,75.86,29.16,93.7,3.21,1
+Mexico City,Private room,Iztacalco,140,85,15.13,8.38,93.1,11.11,1
+Mexico City,Private room,Iztapalapa,180,83,14.79,8.63,94.8,10.98,2
+Mexico City,Private room,Xochimilco,84,38,14.79,9.12,90.9,9.97,3
+Mexico City,Private room,Venustiano Carranza,193,147,17.25,9.39,93.6,9.96,4
+Mexico City,Private room,Azcapotzalco,141,83,15.08,9.86,93.1,9.44,5
+Mexico City,Private room,Gustavo A. Madero,214,130,15.13,9.91,93.0,9.39,6
+Mexico City,Private room,Tlalpan,530,361,16.02,11.09,94.6,8.53,7
+Mexico City,Private room,Benito Juarez,1555,957,18.73,11.83,94.9,8.02,8
+Mexico City,Private room,Coyoacan,1027,659,18.24,11.82,94.8,8.02,9
+Mexico City,Private room,Cuauhtemoc,2713,1774,22.08,12.33,94.4,7.65,10
+Mexico City,Private room,La Magdalena Contreras,92,55,22.18,12.82,95.3,7.44,11
+Mexico City,Private room,Alvaro Obregon,491,299,19.72,13.21,95.0,7.19,12
+Mexico City,Private room,Miguel Hidalgo,1159,717,24.2,14.74,94.1,6.39,13
+Mexico City,Private room,Cuajimalpa de Morelos,173,128,27.11,17.25,94.8,5.5,14
+Mexico City,Shared room,Cuauhtemoc,176,109,12.32,10.35,93.5,9.03,1
+New York,Entire place,East Elmhurst,57,54,99.0,23.33,94.7,4.06,1
+New York,Entire place,Bay Ridge,46,36,100.0,25.0,96.1,3.84,2
+New York,Entire place,Flatlands,37,32,96.0,25.0,95.0,3.8,3
+New York,Entire place,Springfield Gardens,40,37,106.0,26.67,94.6,3.55,4
+New York,Entire place,Jamaica,69,60,115.0,28.33,94.1,3.32,5
+New York,Entire place,Canarsie,61,57,120.0,30.0,94.9,3.16,6
+New York,Entire place,East Flatbush,128,113,101.0,30.0,94.6,3.15,7
+New York,Entire place,East New York,93,86,100.0,30.0,93.9,3.13,8
+New York,Entire place,Jackson Heights,55,40,105.0,30.7,95.8,3.12,9
+New York,Entire place,Ridgewood,91,75,101.0,30.0,92.1,3.07,10
+New York,Entire place,Prospect-Lefferts Gardens,189,162,114.0,31.67,94.7,2.99,11
+New York,Entire place,Sheepshead Bay,77,44,120.0,31.25,92.5,2.96,12
+New York,Entire place,Ditmars Steinway,95,73,104.0,32.5,95.6,2.94,13
+New York,Entire place,Elmhurst,46,39,108.0,32.0,93.3,2.92,14
+New York,Entire place,Flushing,92,74,116.0,31.8,92.1,2.9,15
+New York,Entire place,Inwood,73,58,96.0,33.0,95.8,2.9,16
+New York,Entire place,Flatbush,188,154,103.0,33.33,95.0,2.85,17
+New York,Entire place,Arverne,42,39,150.0,33.75,95.6,2.83,18
+New York,Entire place,Washington Heights,198,155,100.0,33.33,93.7,2.81,19
+New York,Entire place,Kensington,63,42,100.0,33.17,93.0,2.8,20
+New York,Entire place,Woodside,59,32,142.0,33.75,93.9,2.78,21
+New York,Entire place,Crown Heights,560,468,120.0,34.5,95.0,2.75,22
+New York,Entire place,Astoria,236,176,105.0,35.0,95.3,2.72,23
+New York,Entire place,Bedford-Stuyvesant,1192,998,120.0,35.0,95.1,2.72,24
+New York,Entire place,Bushwick,493,382,115.0,35.0,94.2,2.69,25
+New York,Entire place,Rockaway Beach,34,30,120.0,37.25,97.4,2.61,26
+New York,Entire place,Sunset Park,138,110,114.0,37.0,95.7,2.59,27
+New York,Entire place,Forest Hills,42,33,107.0,35.71,92.3,2.58,28
+New York,Entire place,Windsor Terrace,65,50,120.0,37.5,96.1,2.56,29
+New York,Entire place,Sunnyside,97,73,100.0,37.5,95.4,2.54,30
+New York,Entire place,Harlem,820,653,125.0,37.5,94.5,2.52,31
+New York,Entire place,East Harlem,336,267,125.0,37.5,92.3,2.46,32
+New York,Entire place,Long Island City,155,116,140.0,40.0,95.0,2.37,33
+New York,Entire place,South Slope,145,129,150.0,42.75,96.6,2.26,34
+New York,Entire place,Morningside Heights,102,75,125.0,43.0,95.8,2.23,35
+New York,Entire place,Gowanus,107,95,150.0,44.5,96.6,2.17,36
+New York,Entire place,Greenpoint,486,369,130.0,44.5,96.3,2.16,37
+New York,Entire place,Little Italy,81,66,116.0,44.0,94.1,2.14,38
+New York,Entire place,Red Hook,48,37,148.0,45.0,95.8,2.13,39
+New York,Entire place,Prospect Heights,137,123,150.0,45.83,95.7,2.09,40
+New York,Entire place,Park Slope,266,214,155.0,47.0,96.2,2.05,41
+New York,Entire place,Clinton Hill,254,212,149.0,48.75,96.1,1.97,42
+New York,Entire place,Carroll Gardens,131,106,160.0,50.0,96.9,1.94,43
+New York,Entire place,Boerum Hill,108,93,150.0,50.0,96.1,1.92,44
+New York,Entire place,Williamsburg,1326,1077,150.0,50.0,96.0,1.92,45
+New York,Entire place,Fort Greene,245,198,150.0,50.0,95.7,1.91,46
+New York,Entire place,Murray Hill,333,160,157.0,50.0,93.7,1.87,47
+New York,Entire place,Upper East Side,1028,710,139.0,50.0,93.6,1.87,48
+New York,Entire place,Hell's Kitchen,957,597,155.0,50.0,93.1,1.86,49
+New York,Entire place,Kips Bay,294,189,145.0,50.0,91.6,1.83,50
+New York,Entire place,Brooklyn Heights,87,59,160.0,55.0,97.0,1.76,51
+New York,Entire place,Midtown,899,575,165.0,52.5,91.4,1.74,52
+New York,Entire place,Chinatown,151,117,150.0,57.5,94.0,1.64,53
+New York,Entire place,Lower East Side,384,285,155.0,57.5,94.5,1.64,54
+New York,Entire place,Upper West Side,923,636,170.0,58.33,94.6,1.62,55
+New York,Entire place,East Village,819,623,160.0,60.0,94.7,1.58,56
+New York,Entire place,Cobble Hill,58,48,160.0,61.25,96.3,1.57,57
+New York,Entire place,Flatiron District,54,39,180.0,63.0,94.7,1.5,58
+New York,Entire place,Financial District,263,143,170.0,66.67,93.4,1.4,59
+New York,Entire place,Nolita,137,91,191.0,70.0,95.6,1.37,60
+New York,Entire place,Gramercy,155,108,174.0,69.5,94.8,1.36,61
+New York,Entire place,NoHo,41,35,225.0,70.83,96.4,1.36,62
+New York,Entire place,Chelsea,584,402,185.0,69.5,93.7,1.35,63
+New York,Entire place,Greenwich Village,179,130,198.0,73.33,94.5,1.29,64
+New York,Entire place,West Village,490,367,179.0,74.75,94.7,1.27,65
+New York,Entire place,SoHo,171,134,200.0,83.75,95.1,1.14,66
+New York,Entire place,Theater District,122,55,222.0,83.0,94.9,1.14,67
+New York,Entire place,Tribeca,114,56,249.0,97.5,95.0,0.97,68
+New York,Hotel room,Midtown,73,47,193.0,76.5,88.8,1.16,1
+New York,Hotel room,Theater District,70,52,189.0,77.5,83.8,1.08,2
+New York,Private room,Cypress Hills,66,55,50.0,25.0,93.5,3.74,1
+New York,Private room,Woodside,277,157,31.0,25.0,90.2,3.61,2
+New York,Private room,Jackson Heights,140,93,45.0,26.0,93.2,3.59,3
+New York,Private room,Woodhaven,46,39,55.0,27.5,95.6,3.48,4
+New York,Private room,Ridgewood,193,117,49.0,27.5,94.8,3.45,5
+New York,Private room,East Elmhurst,84,71,50.0,27.5,94.3,3.43,6
+New York,Private room,Inwood,93,64,48.0,27.0,92.7,3.43,7
+New York,Private room,Brownsville,41,34,50.0,27.5,93.8,3.41,8
+New York,Private room,Elmhurst,164,106,48.0,26.5,90.0,3.4,9
+New York,Private room,Flushing,247,208,55.0,27.5,92.4,3.36,10
+New York,Private room,Borough Park,61,50,50.0,27.5,91.8,3.34,11
+New York,Private room,East New York,86,77,48.0,27.0,89.4,3.31,12
+New York,Private room,Forest Hills,48,37,69.0,28.0,92.6,3.31,13
+New York,Private room,Rego Park,46,35,55.0,26.67,87.0,3.26,14
+New York,Private room,Kensington,54,36,48.0,30.0,94.8,3.16,15
+New York,Private room,St. Albans,37,31,55.0,30.33,95.3,3.14,16
+New York,Private room,Sunset Park,153,120,50.0,30.0,94.2,3.14,17
+New York,Private room,Concourse,34,30,60.0,30.0,93.9,3.13,18
+New York,Private room,Bay Ridge,62,49,51.0,30.5,95.1,3.12,19
+New York,Private room,Washington Heights,401,301,55.0,30.0,93.5,3.12,20
+New York,Private room,Flatbush,223,158,55.0,30.5,94.7,3.11,21
+New York,Private room,Sunnyside,177,116,50.0,30.0,93.1,3.1,22
+New York,Private room,Bushwick,1134,756,50.0,30.0,92.4,3.08,23
+New York,Private room,Springfield Gardens,37,30,50.0,30.0,92.4,3.08,24
+New York,Private room,Maspeth,63,51,55.0,30.0,92.2,3.07,25
+New York,Private room,Jamaica,107,88,60.0,30.0,91.1,3.04,26
+New York,Private room,Midwood,44,31,51.0,30.0,90.7,3.02,27
+New York,Private room,Bedford-Stuyvesant,1437,1005,50.0,31.5,92.7,2.94,28
+New York,Private room,Astoria,407,288,55.0,35.0,95.0,2.71,29
+New York,Private room,East Flatbush,230,181,57.0,34.0,92.1,2.71,30
+New York,Private room,Canarsie,69,52,65.0,35.0,94.0,2.69,31
+New York,Private room,Crown Heights,544,386,55.0,35.0,93.1,2.66,32
+New York,Private room,Prospect-Lefferts Gardens,163,118,55.0,35.0,93.1,2.66,33
+New York,Private room,Prospect Heights,91,76,60.0,36.67,96.3,2.62,34
+New York,Private room,Fort Greene,91,67,67.0,37.5,94.7,2.52,35
+New York,Private room,Harlem,1110,805,62.0,37.5,93.0,2.48,36
+New York,Private room,East Harlem,361,288,70.0,37.5,92.7,2.47,37
+New York,Private room,Park Slope,89,62,72.0,39.5,94.9,2.4,38
+New York,Private room,South Slope,59,39,70.0,40.0,96.2,2.4,39
+New York,Private room,Long Island City,189,139,65.0,39.0,93.0,2.38,40
+New York,Private room,Greenpoint,297,192,69.0,40.0,94.9,2.37,41
+New York,Private room,Ditmars Steinway,123,82,55.0,40.0,94.4,2.36,42
+New York,Private room,Williamsburg,1354,932,65.0,41.0,94.6,2.31,43
+New York,Private room,Morningside Heights,129,85,65.0,42.0,91.0,2.17,44
+New York,Private room,Clinton Hill,154,112,75.0,45.0,94.3,2.1,45
+New York,Private room,Gowanus,56,33,59.0,44.5,93.6,2.1,46
+New York,Private room,Financial District,222,143,84.0,46.0,92.1,2.0,47
+New York,Private room,Chinatown,101,77,75.0,46.0,89.5,1.94,48
+New York,Private room,Lower East Side,263,185,81.0,47.5,91.4,1.92,49
+New York,Private room,Upper East Side,269,183,85.0,50.0,93.5,1.87,50
+New York,Private room,East Village,472,336,89.0,50.0,93.0,1.86,51
+New York,Private room,Upper West Side,467,334,75.0,49.67,92.2,1.86,52
+New York,Private room,Gramercy,83,57,70.0,50.0,92.4,1.85,53
+New York,Private room,Kips Bay,87,54,85.0,50.0,90.5,1.81,54
+New York,Private room,Midtown,396,236,99.0,50.0,89.7,1.79,55
+New York,Private room,Chelsea,252,175,92.0,52.0,89.4,1.72,56
+New York,Private room,Hell's Kitchen,476,305,90.0,54.0,92.6,1.71,57
+New York,Private room,Theater District,94,53,75.0,55.0,90.5,1.65,58
+New York,Private room,Greenwich Village,66,51,100.0,65.0,92.1,1.42,59
+New York,Private room,Murray Hill,56,39,117.0,68.0,95.2,1.4,60
+New York,Private room,SoHo,80,50,92.0,68.0,93.5,1.38,61
+New York,Private room,West Village,85,52,99.0,70.0,95.4,1.36,62
+New York,Private room,Nolita,69,38,80.0,69.0,93.2,1.35,63
+New York,Shared room,Bedford-Stuyvesant,53,38,30.0,16.5,92.3,5.59,1
+Paris,Entire place,Menilmontant,3112,2345,82.17,30.21,93.7,3.1,1
+Paris,Entire place,Buttes-Chaumont,2988,2253,84.59,30.21,93.3,3.09,2
+Paris,Entire place,Gobelins,1768,1352,90.63,30.21,92.5,3.06,3
+Paris,Entire place,Reuilly,2208,1666,90.63,32.22,93.2,2.89,4
+Paris,Entire place,Buttes-Montmartre,6289,4750,85.8,33.23,93.4,2.81,5
+Paris,Entire place,Observatoire,2035,1512,91.84,33.23,93.0,2.8,6
+Paris,Entire place,Popincourt,5448,4314,95.46,35.95,93.6,2.6,7
+Paris,Entire place,Enclos-St-Laurent,3912,3093,97.88,36.25,93.6,2.58,8
+Paris,Entire place,Batignolles-Monceau,3670,2554,96.67,36.25,92.9,2.56,9
+Paris,Entire place,Vaugirard,4078,2986,102.71,36.25,93.0,2.56,10
+Paris,Entire place,Opera,2487,1908,108.76,39.28,93.2,2.37,11
+Paris,Entire place,Bourse,1858,1437,120.84,40.78,92.2,2.26,12
+Paris,Entire place,Pantheon,1781,1433,114.8,41.69,92.9,2.23,13
+Paris,Entire place,Passy,2697,1756,120.84,42.9,92.1,2.15,14
+Paris,Entire place,Temple,2679,2168,120.84,45.32,92.6,2.04,15
+Paris,Entire place,Elysee,1307,949,141.38,45.32,91.6,2.02,16
+Paris,Entire place,Louvre,1162,890,134.13,47.43,92.6,1.95,17
+Paris,Entire place,Hotel-de-Ville,1757,1360,132.92,48.34,93.2,1.93,18
+Paris,Entire place,Palais-Bourbon,1498,1098,120.84,48.34,93.2,1.93,19
+Paris,Entire place,Luxembourg,1569,1191,132.92,49.85,92.9,1.86,20
+Paris,Hotel room,Buttes-Montmartre,69,54,113.59,59.21,90.2,1.52,1
+Paris,Hotel room,Enclos-St-Laurent,68,48,155.88,69.49,89.2,1.28,2
+Paris,Hotel room,Vaugirard,90,72,161.93,72.51,91.6,1.26,3
+Paris,Hotel room,Batignolles-Monceau,96,67,188.51,76.13,93.5,1.23,4
+Paris,Hotel room,Observatoire,37,30,178.84,76.74,93.1,1.21,5
+Paris,Hotel room,Luxembourg,109,60,182.47,76.13,90.2,1.18,6
+Paris,Hotel room,Opera,173,122,174.01,80.56,90.7,1.13,7
+Paris,Hotel room,Louvre,71,37,230.8,91.84,92.7,1.01,8
+Paris,Hotel room,Palais-Bourbon,70,34,283.97,96.07,92.5,0.96,9
+Paris,Hotel room,Popincourt,49,30,196.97,98.49,94.5,0.96,10
+Paris,Hotel room,Passy,80,36,224.76,101.2,92.6,0.91,11
+Paris,Hotel room,Pantheon,76,43,230.8,101.51,91.7,0.9,12
+Paris,Hotel room,Elysee,164,61,273.1,109.36,91.7,0.84,13
+Paris,Private room,Buttes-Chaumont,589,425,48.34,27.19,93.0,3.42,1
+Paris,Private room,Menilmontant,543,395,48.34,28.4,92.5,3.26,2
+Paris,Private room,Buttes-Montmartre,708,499,54.38,30.21,93.9,3.11,3
+Paris,Private room,Popincourt,588,449,60.42,31.42,94.1,2.99,4
+Paris,Private room,Reuilly,355,262,60.42,33.03,94.2,2.85,5
+Paris,Private room,Enclos-St-Laurent,528,402,60.42,33.23,93.9,2.83,6
+Paris,Private room,Gobelins,434,335,59.21,33.23,93.4,2.81,7
+Paris,Private room,Observatoire,351,253,60.42,35.05,93.2,2.66,8
+Paris,Private room,Vaugirard,554,386,65.25,36.25,94.0,2.59,9
+Paris,Private room,Batignolles-Monceau,472,321,70.09,39.28,94.4,2.4,10
+Paris,Private room,Temple,179,133,78.55,41.69,94.2,2.26,11
+Paris,Private room,Passy,300,193,84.59,42.3,94.0,2.22,12
+Paris,Private room,Hotel-de-Ville,153,109,84.59,48.34,94.9,1.96,13
+Paris,Private room,Opera,441,280,102.71,48.34,94.0,1.95,14
+Paris,Private room,Pantheon,244,151,84.59,48.34,93.6,1.94,15
+Paris,Private room,Bourse,195,125,90.63,48.34,93.3,1.93,16
+Paris,Private room,Luxembourg,265,155,79.75,47.13,91.0,1.93,17
+Paris,Private room,Palais-Bourbon,147,101,84.59,54.38,94.0,1.73,18
+Paris,Private room,Louvre,133,81,112.38,57.4,94.3,1.64,19
+Paris,Private room,Elysee,181,113,128.09,63.44,93.0,1.47,20
+Paris,Shared room,Buttes-Chaumont,65,32,30.21,21.75,85.6,3.94,1
+Paris,Shared room,Popincourt,45,31,33.84,25.38,90.4,3.56,2
+Rio de Janeiro,Entire place,Centro,540,363,28.66,9.19,95.4,10.38,1
+Rio de Janeiro,Entire place,Gloria,142,99,36.75,11.21,95.1,8.48,2
+Rio de Janeiro,Entire place,Catete,167,120,44.65,11.49,94.3,8.21,3
+Rio de Janeiro,Entire place,Copacabana,6157,4230,50.71,12.4,94.1,7.59,4
+Rio de Janeiro,Entire place,Flamengo,419,277,49.43,12.86,95.3,7.41,5
+Rio de Janeiro,Entire place,Santa Teresa,416,276,44.65,12.86,94.3,7.34,6
+Rio de Janeiro,Entire place,Vidigal,64,44,55.12,12.86,94.0,7.31,7
+Rio de Janeiro,Entire place,Leme,378,265,52.73,13.23,93.2,7.04,8
+Rio de Janeiro,Entire place,Botafogo,787,546,45.94,13.78,95.6,6.94,9
+Rio de Janeiro,Entire place,Laranjeiras,236,144,56.96,13.74,94.7,6.89,10
+Rio de Janeiro,Entire place,Urca,73,43,55.12,13.96,96.0,6.87,11
+Rio de Janeiro,Entire place,Camorim,195,116,49.61,15.31,94.2,6.15,12
+Rio de Janeiro,Entire place,Freguesia (Jacarepagua),81,33,79.93,15.31,92.8,6.06,13
+Rio de Janeiro,Entire place,Recreio dos Bandeirantes,864,491,82.69,16.08,94.5,5.88,14
+Rio de Janeiro,Entire place,Tijuca,174,65,82.69,16.45,94.4,5.74,15
+Rio de Janeiro,Entire place,Jacarepagua,962,493,76.25,18.04,94.7,5.25,16
+Rio de Janeiro,Entire place,Ipanema,2171,1488,78.46,18.67,94.5,5.06,17
+Rio de Janeiro,Entire place,Humaita,105,60,67.99,20.06,94.6,4.72,18
+Rio de Janeiro,Entire place,Barra da Tijuca,2040,1239,88.2,20.58,94.8,4.6,19
+Rio de Janeiro,Entire place,Jardim Botanico,121,67,73.5,20.67,94.9,4.59,20
+Rio de Janeiro,Entire place,Leblon,1011,721,89.85,20.97,95.0,4.53,21
+Rio de Janeiro,Entire place,Gavea,133,74,82.69,22.97,96.4,4.2,22
+Rio de Janeiro,Entire place,Lagoa,195,104,99.77,23.61,95.0,4.02,23
+Rio de Janeiro,Entire place,Sao Conrado,112,49,150.3,27.56,93.4,3.39,24
+Rio de Janeiro,Private room,Gloria,56,34,20.21,11.02,96.2,8.73,1
+Rio de Janeiro,Private room,Centro,155,80,24.07,11.49,94.1,8.19,2
+Rio de Janeiro,Private room,Santa Teresa,385,236,25.72,12.5,96.6,7.73,3
+Rio de Janeiro,Private room,Flamengo,172,114,21.68,12.86,95.5,7.43,4
+Rio de Janeiro,Private room,Vila Isabel,102,32,22.05,12.86,95.6,7.43,5
+Rio de Janeiro,Private room,Leme,103,69,27.56,13.48,95.3,7.07,6
+Rio de Janeiro,Private room,Botafogo,381,251,27.38,13.78,96.0,6.97,7
+Rio de Janeiro,Private room,Tijuca,271,122,24.81,13.78,95.7,6.94,8
+Rio de Janeiro,Private room,Copacabana,1342,906,28.66,13.78,94.2,6.84,9
+Rio de Janeiro,Private room,Itanhanga,64,30,27.56,13.78,91.7,6.65,10
+Rio de Janeiro,Private room,Jardim Botanico,76,44,26.64,14.7,97.8,6.65,11
+Rio de Janeiro,Private room,Laranjeiras,177,94,29.22,15.07,97.1,6.44,12
+Rio de Janeiro,Private room,Humaita,56,39,27.56,16.08,97.8,6.08,13
+Rio de Janeiro,Private room,Recreio dos Bandeirantes,272,115,34.73,16.54,95.9,5.8,14
+Rio de Janeiro,Private room,Gavea,58,42,36.75,17.37,96.9,5.58,15
+Rio de Janeiro,Private room,Ipanema,352,233,33.99,17.37,93.9,5.41,16
+Rio de Janeiro,Private room,Jacarepagua,314,164,33.99,17.82,95.9,5.38,17
+Rio de Janeiro,Private room,Barra da Tijuca,594,317,39.32,17.95,95.4,5.31,18
+Rio de Janeiro,Private room,Camorim,55,31,34.18,17.46,92.1,5.27,19
+Rio de Janeiro,Private room,Lagoa,59,31,36.01,20.21,91.8,4.54,20
+Rio de Janeiro,Private room,Leblon,141,89,39.32,22.97,96.2,4.19,21
+Rio de Janeiro,Private room,Sao Conrado,87,46,45.94,22.05,91.3,4.14,22
+Rio de Janeiro,Shared room,Copacabana,108,45,18.56,8.64,87.7,10.15,1
+Rome,Entire place,VI Roma delle Torri,104,73,59.21,16.32,94.3,5.78,1
+Rome,Entire place,X Ostia/Acilia,428,341,72.5,18.13,94.7,5.22,2
+Rome,Entire place,V Prenestino/Centocelle,581,473,59.21,18.13,94.5,5.21,3
+Rome,Entire place,XI Arvalia/Portuense,289,241,72.5,18.13,93.6,5.16,4
+Rome,Entire place,VIII Appia Antica,427,348,76.13,19.13,95.1,4.97,5
+Rome,Entire place,VII San Giovanni/Cinecitta,1130,906,78.55,19.13,94.4,4.93,6
+Rome,Entire place,IV Tiburtina,215,155,72.5,19.33,94.2,4.87,7
+Rome,Entire place,XIII Aurelia,1090,911,84.59,20.14,94.9,4.71,8
+Rome,Entire place,III Monte Sacro,232,176,72.5,20.54,95.5,4.65,9
+Rome,Entire place,XIV Monte Mario,352,277,72.5,20.14,93.6,4.65,10
+Rome,Entire place,XII Monte Verde,854,685,84.59,21.15,94.3,4.46,11
+Rome,Entire place,II Parioli/Nomentano,1104,853,85.8,22.05,93.7,4.25,12
+Rome,Entire place,IX Eur,211,141,84.59,23.87,93.0,3.9,13
+Rome,Entire place,XV Cassia/Flaminia,324,201,83.38,24.17,93.1,3.85,14
+Rome,Entire place,I Centro Storico,9614,8124,107.55,25.98,93.9,3.62,15
+Rome,Hotel room,VII San Giovanni/Cinecitta,84,70,66.46,25.38,92.9,3.66,1
+Rome,Hotel room,XIII Aurelia,90,77,60.42,29.0,89.1,3.07,2
+Rome,Hotel room,II Parioli/Nomentano,75,59,65.25,29.61,90.2,3.05,3
+Rome,Hotel room,I Centro Storico,853,607,76.13,32.03,90.9,2.84,4
+Rome,Private room,VI Roma delle Torri,127,65,42.29,21.15,94.2,4.45,1
+Rome,Private room,V Prenestino/Centocelle,442,332,42.29,21.15,93.6,4.42,2
+Rome,Private room,IV Tiburtina,297,200,42.29,21.15,91.5,4.32,3
+Rome,Private room,III Monte Sacro,166,95,42.29,24.17,95.0,3.93,4
+Rome,Private room,XIV Monte Mario,198,115,53.17,24.17,94.1,3.89,5
+Rome,Private room,XI Arvalia/Portuense,224,164,47.13,24.17,93.8,3.88,6
+Rome,Private room,VII San Giovanni/Cinecitta,826,545,48.34,24.17,93.4,3.87,7
+Rome,Private room,XIII Aurelia,489,307,54.38,24.17,93.2,3.86,8
+Rome,Private room,IX Eur,107,70,48.34,24.77,92.5,3.73,9
+Rome,Private room,X Ostia/Acilia,188,113,54.38,25.68,94.4,3.68,10
+Rome,Private room,VIII Appia Antica,333,218,48.34,25.38,92.0,3.63,11
+Rome,Private room,II Parioli/Nomentano,757,502,54.38,27.19,92.5,3.4,12
+Rome,Private room,XV Cassia/Flaminia,148,81,60.42,29.0,95.3,3.29,13
+Rome,Private room,XII Monte Verde,413,280,58.0,29.0,94.3,3.25,14
+Rome,Private room,I Centro Storico,4053,2600,68.88,30.21,92.0,3.05,15
+Rome,Shared room,I Centro Storico,80,60,24.17,17.52,86.9,4.96,1
+Sydney,Entire place,Liverpool,60,53,112.21,20.99,93.7,4.46,1
+Sydney,Entire place,Hurstville,65,53,84.73,20.99,90.4,4.31,2
+Sydney,Entire place,Penrith,94,77,106.86,22.9,95.5,4.17,3
+Sydney,Entire place,Strathfield,56,38,87.02,21.63,90.0,4.16,4
+Sydney,Entire place,Blacktown,61,46,89.31,22.9,95.1,4.15,5
+Sydney,Entire place,Campbelltown,42,36,122.89,22.9,91.3,3.99,6
+Sydney,Entire place,Bankstown,75,60,91.6,23.51,92.4,3.93,7
+Sydney,Entire place,City Of Kogarah,67,58,114.5,23.92,92.9,3.88,8
+Sydney,Entire place,Canterbury,105,82,83.96,23.85,91.8,3.85,9
+Sydney,Entire place,Parramatta,209,147,95.41,23.36,88.9,3.8,10
+Sydney,Entire place,Auburn,195,157,103.05,24.81,93.2,3.76,11
+Sydney,Entire place,Ryde,251,198,99.23,25.57,92.3,3.61,12
+Sydney,Entire place,The Hills Shire,113,86,122.13,26.72,93.9,3.51,13
+Sydney,Entire place,Rockdale,322,239,98.47,26.72,91.3,3.42,14
+Sydney,Entire place,Ashfield,119,88,103.05,28.24,94.0,3.33,15
+Sydney,Entire place,Botany Bay,229,146,103.05,29.96,92.4,3.09,16
+Sydney,Entire place,Burwood,61,46,93.89,29.77,92.0,3.09,17
+Sydney,Entire place,Marrickville,556,421,94.65,32.44,94.1,2.9,18
+Sydney,Entire place,Hornsby,227,192,115.26,33.46,95.4,2.85,19
+Sydney,Entire place,Ku-Ring-Gai,151,104,115.26,32.71,91.8,2.81,20
+Sydney,Entire place,Canada Bay,189,132,114.5,33.59,91.6,2.73,21
+Sydney,Entire place,Willoughby,277,195,116.79,35.62,92.7,2.6,22
+Sydney,Entire place,Sutherland Shire,366,299,130.53,38.17,95.9,2.51,23
+Sydney,Entire place,Leichhardt,565,426,152.66,38.17,94.5,2.48,24
+Sydney,Entire place,Lane Cove,157,99,122.13,38.17,93.9,2.46,25
+Sydney,Entire place,Sydney,4803,3755,114.5,38.17,93.1,2.44,26
+Sydney,Entire place,Randwick,1687,1111,130.53,38.17,92.8,2.43,27
+Sydney,Entire place,Warringah,1301,874,167.93,43.62,95.6,2.19,28
+Sydney,Entire place,North Sydney,800,579,129.76,45.8,94.3,2.06,29
+Sydney,Entire place,Waverley,3094,2148,152.66,47.71,94.2,1.97,30
+Sydney,Entire place,Woollahra,938,626,152.66,47.71,93.9,1.97,31
+Sydney,Entire place,Manly,1232,859,190.83,52.67,94.9,1.8,32
+Sydney,Entire place,Mosman,370,232,228.23,57.25,94.4,1.65,33
+Sydney,Entire place,Pittwater,1029,767,305.32,63.61,96.3,1.51,34
+Sydney,Hotel room,Randwick,38,30,97.7,44.27,89.3,2.02,1
+Sydney,Hotel room,Sydney,99,91,117.55,54.58,91.3,1.67,2
+Sydney,Private room,City Of Kogarah,139,79,38.17,20.99,93.0,4.43,1
+Sydney,Private room,Campbelltown,58,38,38.17,21.37,90.9,4.25,2
+Sydney,Private room,Hurstville,104,53,39.69,22.14,89.8,4.05,3
+Sydney,Private room,Hornsby,191,125,38.17,22.9,91.7,4.01,4
+Sydney,Private room,The Hills Shire,170,106,38.17,22.9,90.9,3.97,5
+Sydney,Private room,Burwood,149,108,44.27,22.9,90.8,3.96,6
+Sydney,Private room,Bankstown,174,107,45.04,23.28,90.8,3.9,7
+Sydney,Private room,Strathfield,109,68,45.04,24.81,89.7,3.62,8
+Sydney,Private room,Liverpool,73,38,46.56,26.72,94.5,3.54,9
+Sydney,Private room,Ashfield,124,58,41.22,25.96,90.1,3.47,10
+Sydney,Private room,Botany Bay,368,220,49.62,26.72,92.6,3.47,11
+Sydney,Private room,Auburn,154,97,45.8,26.34,90.8,3.45,12
+Sydney,Private room,Marrickville,518,327,45.8,26.72,92.2,3.45,13
+Sydney,Private room,Rockdale,483,268,44.27,26.72,91.9,3.44,14
+Sydney,Private room,Canterbury,209,97,45.04,26.34,89.7,3.4,15
+Sydney,Private room,Parramatta,296,160,44.27,26.72,90.5,3.39,16
+Sydney,Private room,Blacktown,206,117,42.75,26.72,89.1,3.34,17
+Sydney,Private room,Ryde,313,192,45.8,28.63,92.8,3.24,18
+Sydney,Private room,Warringah,378,204,49.62,30.15,94.6,3.14,19
+Sydney,Private room,Ku-Ring-Gai,145,86,55.72,30.15,94.5,3.13,20
+Sydney,Private room,Canada Bay,185,104,52.67,30.53,94.4,3.09,21
+Sydney,Private room,Randwick,1213,651,48.85,29.77,91.7,3.08,22
+Sydney,Private room,Leichhardt,244,167,53.43,30.53,93.1,3.05,23
+Sydney,Private room,Willoughby,181,103,51.14,30.53,92.6,3.03,24
+Sydney,Private room,Woollahra,391,225,53.43,31.3,93.4,2.98,25
+Sydney,Private room,Lane Cove,104,74,52.67,30.53,90.7,2.97,26
+Sydney,Private room,North Sydney,351,226,53.43,32.44,95.0,2.93,27
+Sydney,Private room,Waverley,1496,783,57.25,32.44,94.0,2.9,28
+Sydney,Private room,Sutherland Shire,138,87,57.25,33.59,95.5,2.84,29
+Sydney,Private room,Sydney,2809,1805,57.25,32.44,92.2,2.84,30
+Sydney,Private room,Mosman,88,55,61.06,36.26,94.7,2.61,31
+Sydney,Private room,Manly,371,196,64.88,35.88,93.3,2.6,32
+Sydney,Private room,Pittwater,88,61,91.6,41.98,95.7,2.28,33
+Sydney,Shared room,Sydney,238,110,27.48,26.72,86.6,3.24,1

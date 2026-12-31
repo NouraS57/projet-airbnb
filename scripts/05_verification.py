@@ -1,18 +1,13 @@
-from pathlib import Path
-from pyspark.sql import SparkSession
+from config import OUTPUT, session
 
-ROOT = Path(__file__).resolve().parent.parent
 
 # Un petit quartier de New York : 5 logements, tous notés, prix déjà en dollars
 VILLE, QUARTIER = "New York", "Port Richmond"
 
-spark = (SparkSession.builder.appName("05_verification")
-         .master("local[*]")
-         .config("spark.driver.memory", "4g")
-         .getOrCreate())
+spark = session("05_verification")
 spark.sparkContext.setLogLevel("ERROR")
 
-logements = spark.read.parquet(str(ROOT / "output" / "listings_clean"))
+logements = spark.read.parquet(OUTPUT + "/listings_clean")
 logements.createOrReplaceTempView("logements")
 
 # ---------- 1. LES LIGNES À CALCULER À LA MAIN ----------

@@ -1,15 +1,10 @@
-from pathlib import Path
-from pyspark.sql import SparkSession
+from config import OUTPUT, session
 
-ROOT = Path(__file__).resolve().parent.parent
 
-spark = (SparkSession.builder.appName("04_explain")
-         .master("local[*]")
-         .config("spark.driver.memory", "4g")
-         .getOrCreate())
+spark = session("04_explain")
 spark.sparkContext.setLogLevel("ERROR")
 
-logements = spark.read.parquet(str(ROOT / "output" / "listings_clean"))
+logements = spark.read.parquet(OUTPUT + "/listings_clean")
 logements.createOrReplaceTempView("logements")
 
 # ---------- 1. LES PARTITIONS ----------
