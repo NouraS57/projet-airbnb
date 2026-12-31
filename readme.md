@@ -1,7 +1,4 @@
-
 # Airbnb : quelle ville, quels quartiers offrent le meilleur rapport qualité-prix ?
-
-Projet de fin de module Big Data et Programmation Distribuée
 
 Noura Seddouki et Jinane Janus
 
@@ -81,7 +78,6 @@ projet-airbnb/
 │   │       │   ├── 03_analyse.py
 │   │       │   ├── 04_explain.py
 │   │       │   └── 05_verification.py
-│   │       └── taux_change.csv
 │   │
 │   └── output/
 │       └── airbnb/
@@ -152,6 +148,8 @@ $PROJET = "$HOME\Documents\projet-airbnb"
 $CLUSTER = "$PROJET\cluster-airbnb"
 ```
 
+Adapter `$PROJET` si le projet se trouve dans un autre dossier (par exemple `projet_airbnb`). Si PowerShell est fermé, il faut retaper ces deux lignes.
+
 ### 6.2. Préparer les données et les scripts
 
 Télécharger le ZIP des données depuis Maven Analytics, puis placer les fichiers `Listings.csv` et `Reviews.csv` dans :
@@ -179,8 +177,6 @@ Copier le fichier des taux de change :
 
 ```powershell
 Copy-Item -Path "$PROJET\taux_change.csv" -Destination "$CLUSTER\data\airbnb\taux_change.csv" -Force
-
-Copy-Item -Path "$PROJET\taux_change.csv" -Destination "$CLUSTER\notebooks\airbnb\taux_change.csv" -Force
 ```
 
 Vérifier que les trois fichiers de données sont présents :
@@ -216,6 +212,8 @@ Interfaces disponibles :
 - HDFS NameNode : http://localhost:9870
 
 ### 6.4. Envoyer les données dans HDFS
+
+Au premier démarrage, le NameNode a besoin d'environ une minute pour être prêt. Si une commande affiche « Connection refused », attendre un peu puis la relancer.
 
 Créer le dossier de destination dans HDFS :
 
@@ -386,11 +384,13 @@ En haut de la page, on peut afficher les prix en dollars, en euros, en dirhams o
 
 ## 9. Arrêter le cluster
 
-Pour arrêter les conteneurs sans supprimer les données persistantes :
+Depuis le dossier `cluster-airbnb`, pour arrêter tous les conteneurs, HDFS compris, sans perdre les données déjà envoyées dans HDFS :
 
 ```powershell
-docker compose stop
+docker compose --profile hdfs stop
 ```
+
+Ne pas utiliser `docker compose down` : cette commande supprime les conteneurs et vide HDFS. Il faudrait alors renvoyer les fichiers dans HDFS (partie 6.4) et relancer les scripts.
 
 Pour redémarrer ultérieurement les services :
 
